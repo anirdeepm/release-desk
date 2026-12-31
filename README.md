@@ -1,36 +1,42 @@
 # Release Desk
 
-Release Desk is a starter app for the Neander design engineering assignment. It lets a fictional product team review proposed releases. It uses React, TypeScript, Vite, and local demo data.
+A reviewer should be able to find a release, check the proposal against earlier feedback and see what their decision changed.
+
+Try **Pending review → Scheduled report delivery**. Compare the send time with Ellis’s question about time zones, then request a clarification. Back on the list, the pending count falls from three to two. **Reset demo data** restores the original nine releases after confirmation.
+
+## Design decisions
+
+| What I saw in the starter | What changed and why |
+| --- | --- |
+| At 390px the first release began more than 600px down the page. Four counts took up space above a separate filter. | One masthead replaces the sidebar. Counts filter the queue directly. A native phone selector includes the same global totals. |
+| Searching by ID worked, but rows omitted the ID. Priority and status looked equally important. | IDs sit beside titles. Aligned columns and a single tinted status label help reviewers compare rows. The entire row opens the release. |
+| The decision form appeared before feedback. “Save schedule” in the mockup resembled a live button. | History comes first. The static preview shows the exact values and quotes the proposed button label. |
+| A decision could remove the last matching release. The empty result gave no way to recover in one step. | Returning preserves the search and filter. **Clear filters** restores the queue and focuses search. |
 
 ## Run locally
 
-Use Node.js 22.12 or newer with npm.
+Use Node.js 22.12 or newer and npm. From the repository root run `npm ci`, then `npm run dev`. Open the URL Vite prints. For a production check run `npm run build` followed by `npm run preview`.
 
-```sh
-git clone https://github.com/neanderhq/neander-design-engineering-assignment.git
-cd neander-design-engineering-assignment
-npm ci
-npm run dev
-```
+React and TypeScript render a single responsive list. Hash routes such as `#/releases/RD-101` work on a static host serving `dist/`. The original fixtures stay immutable. Counts, rows and history reflect decisions saved in this browser. Open tabs sync through storage events. With storage blocked, decisions last only for the session.
 
-Open the local URL printed by Vite. To check the production build, run `npm run build` and then `npm run preview`. Deploy the generated `dist/` directory to a static host. The app uses hash URLs so release details can be opened directly on a static host.
+## Screens
 
-## What should work
+![Desktop release queue](docs/screenshots/releases-desktop.png)
+![Desktop review of scheduled report delivery](docs/screenshots/review-desktop.png)
 
-- Browse nine releases across Pending review, Approved, Draft, and Changes requested. Each entry shows its owner, area, description, priority, and review date.
-- Search by title, owner, area, description, or release ID. Combine search with a status filter.
-- Open any release to see its context, proposed change preview, and seeded review comments. The proposed change preview is a static mockup.
-- Approve with or without a comment, or request changes with a comment. The decision appears in the review history and updates the release status, overview counts, and filter results.
-- Open the app on desktop or mobile. Decisions and added comments are stored in the current browser. **Reset demo data** restores the seeded state.
+<img src="docs/screenshots/releases-mobile.png" alt="Phone release queue" width="320"> <img src="docs/screenshots/review-mobile.png" alt="Phone review, including feedback and decision controls" width="320">
 
-## Work in your own repository
+## Checks and limits
 
-Use the `starter-v1` commit as your starting point and preserve its history. After creating your own empty repository, rename the current remote to `starter`, add your repository as `origin`, and push your branch there.
+The production preview passed search across all five fields, combined filters, empty recovery, direct links, Back and Forward, validation, blank and commented approvals, repeated reviews, the 1,000-character limit, reload, cross-tab updates and reset. A long comment could push the confirmation off screen. The form now scrolls just enough to show it.
 
-```sh
-git remote rename origin starter
-git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main
-```
+I checked the queue and RD-101 at 1440×900, 1280×800, 1024×768, 768×1024, 430×932, 390×844, 375×812 and 320×640. Additional automated checks covered all nine details and the list across 20 widths in Chromium, Firefox and WebKit. I also checked keyboard navigation, reduced motion and Chromium at 200% browser zoom.
 
-The app and its fictional data are provided for candidates to modify and deploy for the assignment.
+These were emulated viewports. The local WebKit mouse driver reported off-page coordinates, so I checked its controls with touch and keyboard input. Next I’d test on physical phones with the keyboard open and with a screen reader. The demo uses UTC dates and local browser storage. It has no shared backend or recovery for malformed records inside saved review data.
+
+## Tools and references
+
+- Based on [Neander’s starter](https://github.com/neanderhq/neander-design-engineering-assignment/tree/starter-v1). Its original [README](https://github.com/neanderhq/neander-design-engineering-assignment/blob/starter-v1/README.md) describes the assignment and demo behavior.
+- In T3 Code, Codex GPT-6.3 Astra audited the starter, directed the redesign, implemented the visual system and responsive refinements, and reviewed the result. Claude Opus 5.6 implemented the React workflow, BoardUI integration and functional tests. Both used the supplied planning notes and [Jakub Krehel’s interface skills](https://github.com/jakubkrehel/skills).
+- [BoardUI Free](https://www.boardui.com/license) Button, Input and Textarea with Tailwind v4, [Wonder Icons](https://wonder.design/icons) and locally bundled [Geist](https://vercel.com/font). See [third-party notices](THIRD_PARTY_NOTICES.md) and the [font license](public/geist-license.txt).
+- Visual references included [Mercury](https://mercury.com) for aligned data, [Amie](https://amie.so) for compact controls and [Programa](https://programa.design) for spacing and warm neutrals.
