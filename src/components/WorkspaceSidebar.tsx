@@ -1,4 +1,4 @@
-import { Bell, Card, Clipboard, File, Grid, Mail, Members, Reset, Search, Sidebar, SidebarRight } from '@wonder-design/icons-react';
+import { Bell, Card, Clipboard, File, Grid, Mail, Members, Refresh, Search, Sidebar, SidebarRight } from '@wonder-design/icons-react';
 import type { RefObject } from 'react';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
@@ -15,9 +15,9 @@ const areaIcons: Record<string, typeof File> = {
   Workspace: Members,
 };
 
-export function AreaIcon({ area }: { area: string }) {
+export function AreaIcon({ area, size = 16 }: { area: string; size?: 16 | 20 }) {
   const Icon = areaIcons[area] ?? Grid;
-  return <Icon size={16} />;
+  return <Icon size={size} />;
 }
 
 export interface Filters {
@@ -79,12 +79,12 @@ export function WorkspaceSidebar({ filters, counts, onFilter, onReset, searchRef
           {areas.map(area => (
             <button key={area} type="button" className="lu-row" aria-pressed={filters.area === area}
               onClick={() => onFilter({ area: filters.area === area ? '' : area })}>
-              <AreaIcon area={area} />{area}
+              <AreaIcon area={area} size={20} />{area}
             </button>
           ))}
         </div>
       </div>
-      <Button variant="secondary" className="reset" onClick={onReset}><Reset size={16} />Reset demo data</Button>
+      <Button variant="secondary" className="reset" onClick={onReset}><Refresh size={20} />Reset demo data</Button>
     </aside>
   );
 }

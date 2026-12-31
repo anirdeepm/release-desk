@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Adjust, ArrowUp, ChevronDown, ChevronRight, Clipboard, GridLayout, List, Search } from '@wonder-design/icons-react';
 import { Button } from '@/components/base/buttons/button';
+import { useSortTransition } from '../motion';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
 import { DateLabel, Initials, PriorityLabel, StatusIcon, StatusLabel } from './Labels';
@@ -37,6 +38,7 @@ function compare(a: Release, b: Release, sort: Sort) {
 
 export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, onView, sort, onSort }: ReleaseQueueProps) {
   const [showOptions, setShowOptions] = useState(false);
+  const { queue, capturePositions } = useSortTransition(sort, view, filters);
   const { status, area, priority } = filters;
   const optionCount = Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
   const query = filters.search.trim().toLowerCase();
@@ -51,9 +53,9 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
   }).sort((a, b) => compare(a.release, b.release, sort));
 
   return (
-    <section className="queue" aria-labelledby="queue-title">
+    <section ref={queue} className="queue" aria-labelledby="queue-title">
       <div className="queue-heading">
-        <h1 id="queue-title" tabIndex={-1}><Clipboard size={20} />Releases</h1>
+        <h1 id="queue-title" tabIndex={-1}><Clipboard size={24} />Releases</h1>
         <p className="result-count" role="status">
           <span className="sr-only">Showing </span>
           {narrowed || status ? visible.length + ' of ' + items.length : items.length}
@@ -61,10 +63,10 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
         </p>
         <div className="view-switch lu-seg" role="group" aria-label="Queue layout">
           <button type="button" aria-pressed={view === 'Board'} onClick={() => onView('Board')}>
-            <GridLayout size={16} />Board
+            <GridLayout size={20} />Board
           </button>
           <button type="button" aria-pressed={view === 'List'} onClick={() => onView('List')}>
-            <List size={16} />List
+            <List size={20} />List
           </button>
         </div>
       </div>
@@ -79,7 +81,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
         </label>
         <button type="button" className="options-toggle" aria-expanded={showOptions}
           aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
-          <Adjust size={16} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
+          <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
         </button>
         <div id="queue-options" className="queue-options">
           <label className="picker compact-filter">
@@ -90,7 +92,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
             <ChevronDown size={16} />
           </label>
           <label className="picker">
-            <Adjust size={16} />
+            <Adjust size={20} />
             <select aria-label="Filter by priority" value={priority}
               onChange={e => onFilter({ priority: e.target.value as Filters['priority'] })}>
               <option value="">All priorities</option>
@@ -99,8 +101,11 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
             <ChevronDown size={16} />
           </label>
           <label className="picker sort-picker">
-            <ArrowUp size={16} />
-            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
+            <ArrowUp size={20} />
+            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => {
+              capturePositions();
+              onSort(e.target.value as Sort);
+            }}>
               <option>Review date</option>
               <option>Priority</option>
               <option>Title</option>
@@ -149,7 +154,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
           <h2>
             <button type="button" aria-pressed={status === value} data-status={value}
               onClick={() => onFilter({ status: status === value ? '' : value })}>
-              <StatusIcon status={value} size={20} />
+              <span className="lane-symbol"><StatusIcon status={value} size={20} /></span>
               {value}
               <span className="count">{entries.length}</span>
             </button>

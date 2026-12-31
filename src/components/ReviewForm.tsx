@@ -1,4 +1,4 @@
-import { Check } from '@wonder-design/icons-react';
+import { Check, Comment } from '@wonder-design/icons-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
 import { flushSync } from 'react-dom';
@@ -87,9 +87,9 @@ export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps
       {error && <p id="comment-error" className="field-error" role="alert">{error}</p>}
       <div className="review-buttons">
         <Button variant="secondary" className="button" type="submit" value="Changes requested">
-          Request changes
+          <Comment size={20} />Request changes
         </Button>
-        <Button className="button" type="submit" value="Approved"><Check size={16} />Approve</Button>
+        <Button className="button" type="submit" value="Approved"><Check size={20} />Approve</Button>
       </div>
       <p ref={status} className="notice" role="status">
         {showNotice && <span key={notice.count}>{notice.text}</span>}

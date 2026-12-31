@@ -68,3 +68,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+## GSAP
+
+`gsap` 3.15.1, installed from npm, is used for the short view and sort transitions. It is not MIT licensed: it ships under GreenSock's [Standard "no charge" license](https://gsap.com/standard-license).

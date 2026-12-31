@@ -7,6 +7,7 @@ import { ReleaseQueue } from './components/ReleaseQueue';
 import type { View, Sort } from './components/ReleaseQueue';
 import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
+import { useViewTransition } from './motion';
 import './styles.css';
 
 function useRoute() {
@@ -43,6 +44,7 @@ function App() {
 
   const release = releases.find(({ id }) => route === `#/releases/${id}`);
   const isQueue = route === '' || route === '#/';
+  useViewTransition(main, isQueue ? view : route);
   const items = releases.map((item) => ({ release: item, status: currentStatus(item, reviews) }));
 
   const counts = new Map(statuses.map(status =>

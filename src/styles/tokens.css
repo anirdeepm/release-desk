@@ -20,3 +20,42 @@
   --touch: 44px;
   --divider: var(--border-width) solid var(--border-divider);
 }
+
+/* Cobalt identifies the active view, selection and primary decision. */
+:root {
+  --brand: #3159dd;
+  --brand-ink: #2344b9;
+  --brand-wash: #e7edff;
+  --brand-edge: #c6d3ff;
+  --brand-contrast: #19213b;
+  --focus: var(--brand);
+  --action: var(--brand);
+  --action-hover: var(--brand-ink);
+
+  --control-face: linear-gradient(to bottom, #fff, #f6f7fa);
+  --control-face-hover: linear-gradient(to bottom, #fff, #eff2fa);
+  --control-stroke: rgb(23 36 68 / 16%);
+  --control-depth:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgb(23 36 68 / 5%),
+    0 0 0 1px var(--control-stroke),
+    0 1px 2px rgb(23 36 68 / 10%),
+    0 3px 5px -3px rgb(23 36 68 / 12%);
+  --control-pressed: inset 0 1px 3px rgb(23 36 68 / 13%), 0 0 0 1px var(--control-stroke);
+  --brand-face: linear-gradient(to bottom, #3866eb, #284cd4);
+  --brand-face-hover: linear-gradient(to bottom, var(--brand), var(--brand-ink));
+  --brand-depth:
+    inset 0 1px 0 rgb(255 255 255 / 28%),
+    inset 0 -1px 0 rgb(8 22 107 / 22%),
+    0 0 0 1px var(--brand-ink),
+    0 2px 3px rgb(18 47 159 / 20%),
+    0 4px 8px -4px rgb(18 47 159 / 25%);
+  --brand-pressed: inset 0 2px 4px rgb(8 22 107 / 32%), 0 0 0 1px var(--brand-ink);
+  --well-shadow: inset 0 1px 2px rgb(23 36 68 / 8%), inset 0 0 0 1px rgb(23 36 68 / 9%);
+  --tint-ring: inset 0 0 0 1px color-mix(in srgb, currentColor 11%, transparent);
+  --card-depth: 0 0 0 1px rgb(22 38 69 / 9%), 0 2px 3px -1px rgb(22 38 69 / 7%);
+  --card-hover: 0 0 0 1px var(--brand-edge), 0 2px 4px rgb(23 36 68 / 6%), 0 8px 18px -6px rgb(23 36 68 / 14%);
+  --workspace-ground: #f8f9fc;
+  --sidebar-ground: #f2f4f9;
+  --workspace-line: #e2e5ee;
+}
