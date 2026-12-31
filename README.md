@@ -2,7 +2,7 @@
 
 A reviewer should be able to find a release, check the proposal against earlier feedback and see what their decision changed.
 
-**[Open the live app](https://anirdeepm.github.io/release-desk/)** or go straight to [RD-101](https://anirdeepm.github.io/release-desk/#/releases/RD-101). No sign-in is needed.
+**[Open the live app](https://release-desk-neander.vercel.app/)** or go straight to [RD-101](https://release-desk-neander.vercel.app/#/releases/RD-101). No sign-in is needed.
 
 Try **Pending review → Scheduled report delivery**. Compare the send time with Ellis’s question about time zones, then request a clarification. Back in the queue, the pending count falls from three to two. **Reset demo data** restores the original nine releases after confirmation.
 
