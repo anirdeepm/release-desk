@@ -40,13 +40,15 @@
   --divider: var(--border-width) solid var(--border-divider);
 }
 
-/* Cobalt identifies the active view, selection and primary decision. */
+/* Blue is saved for the mark, the primary decision, progress and focus. Selections stay neutral. */
 :root {
-  --brand: #3159dd;
-  --brand-ink: #2344b9;
-  --brand-wash: #e7edff;
-  --brand-edge: #c6d3ff;
-  --brand-contrast: #2c3352;
+  --brand: #0b66d8;
+  --brand-ink: #0a4f9f;
+  --brand-wash: #eaf3fc;
+  --brand-edge: #bcd6f2;
+  --blue-ink: var(--brand-ink);
+  --selected-face: #fff;
+  --selected-depth: 0 0 0 1px rgb(25 28 39 / 8%), 0 1px 2px rgb(25 28 39 / 7%);
   --focus: var(--brand);
   --action: var(--brand);
   --action-hover: var(--brand-ink);
@@ -61,21 +63,21 @@
     0 1px 1px rgb(25 28 39 / 5%);
   --quiet-face: linear-gradient(#f7f7f9, #ededf0);
   --quiet-depth: inset 0 0 0 1px rgb(25 28 39 / 8%), inset 0 -1px 1px rgb(25 28 39 / 5%);
-  --control-pressed: inset 0 1px 4px rgb(23 36 68 / 17%), inset 0 0 0 1px rgb(23 36 68 / 10%);
-  --brand-face: linear-gradient(#3269ef, #3052db);
-  --brand-face-hover: linear-gradient(#2c60e6, #2848cc);
+  --control-pressed: inset 0 1px 4px rgb(25 28 39 / 17%), inset 0 0 0 1px rgb(25 28 39 / 10%);
+  --brand-face: linear-gradient(#1a74e4, #0b62cf);
+  --brand-face-hover: linear-gradient(#136ad8, #0a58bb);
   --brand-depth:
-    inset 0 0 0 1px rgb(10 34 126 / 25%),
-    inset 0 1px 2px rgb(14 35 119 / 16%),
-    inset 0 -2px 2px rgb(12 32 116 / 13%),
-    0 1px 2px rgb(18 47 159 / 14%);
-  --brand-pressed: inset 0 2px 4px rgb(8 22 107 / 32%), inset 0 0 0 1px var(--brand-ink);
+    inset 0 0 0 1px rgb(4 48 104 / 28%),
+    inset 0 1px 2px rgb(4 48 104 / 14%),
+    inset 0 -2px 2px rgb(4 48 104 / 14%),
+    0 1px 2px rgb(4 48 104 / 16%);
+  --brand-pressed: inset 0 2px 4px rgb(3 38 84 / 34%), inset 0 0 0 1px var(--brand-ink);
   --tint-ring: inset 0 0 0 1px color-mix(in srgb, currentColor 11%, transparent);
-  --card-depth: 0 0 0 1px rgb(22 38 69 / 9%), 0 2px 3px -1px rgb(22 38 69 / 7%);
-  --card-hover: 0 0 0 1px var(--brand-edge), 0 2px 4px rgb(23 36 68 / 6%), 0 8px 18px -6px rgb(23 36 68 / 14%);
-  --frame-ground: #f0f1f5;
-  --workspace-line: #e6e8ef;
-  --lane-ground: #f6f7fa;
-  --panel-depth: 0 0 0 1px rgb(23 36 68 / 9%), 0 1px 3px rgb(23 36 68 / 6%);
+  --card-depth: 0 0 0 1px rgb(25 28 39 / 9%), 0 2px 3px -1px rgb(25 28 39 / 7%);
+  --card-hover: 0 0 0 1px rgb(25 28 39 / 16%), 0 2px 4px rgb(25 28 39 / 6%), 0 8px 18px -6px rgb(25 28 39 / 14%);
+  --frame-ground: #f1f1f2;
+  --workspace-line: #e7e7e9;
+  --lane-ground: #f5f5f6;
+  --panel-depth: 0 0 0 1px rgb(25 28 39 / 9%), 0 1px 3px rgb(25 28 39 / 6%);
   --avatar-ring: 0 0 0 1px rgb(0 0 0 / 7%), 0 1px 2px rgb(0 0 0 / 12%);
 }
