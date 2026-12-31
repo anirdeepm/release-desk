@@ -305,17 +305,21 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .detail-meta dd { margin-top: var(--space-1); font-weight: var(--weight-medium); font-size: var(--text-dense); }
 .prose, .history-text { margin-top: var(--space-2); line-height: var(--leading-title); max-width: 68ch; }
 .cap { display: flex; align-items: center; gap: var(--space-1-5); }
-.proof { margin-top: var(--space-3); padding: var(--space-5); border-radius: var(--radius-xl); background: var(--quiet-ground); }
-.proof-title { font-weight: var(--weight-semibold); margin-bottom: var(--space-3); }
+/* One outlined table. The rules lead the eye from each label across to its value. */
+.proof { margin-top: var(--space-3); border-radius: var(--radius-xl); box-shadow: var(--quiet-depth); overflow: hidden; }
+.proof-title, .proof-rows > div { padding: var(--space-3) var(--space-4); }
+.proof-title { background: var(--quiet-ground); font-weight: var(--weight-semibold); }
 .proof-rows > div {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: var(--space-1) var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: var(--divider);
   font-size: var(--text-dense);
-  padding-block: var(--space-1-5);
+  line-height: var(--leading-dense);
   color: var(--text-secondary);
 }
-.proof-rows dd { color: var(--text); font-weight: var(--weight-medium); }
+.proof-rows dt { flex-shrink: 0; }
+.proof-rows dd { color: var(--text); font-weight: var(--weight-medium); text-align: end; overflow-wrap: anywhere; }
 
 /* Discussion and decision */
 .section-heading, .history-meta, .history-decision { flex-wrap: wrap; row-gap: var(--space-1); }
@@ -819,5 +823,4 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 }
 @container workspace (max-width: 359px) {
   .review-buttons { flex-direction: column; }
-  .proof-rows > div { grid-template-columns: minmax(0, 1fr); }
 }
