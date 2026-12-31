@@ -47,22 +47,24 @@
   --brand-wash: #eaf3fc;
   --brand-edge: #bcd6f2;
   --blue-ink: var(--brand-ink);
+  --shadow-control: inset 0 0 0 1px rgb(0 0 0 / 9%), 0 1px 2px rgb(0 0 0 / 6%);
   --selected-face: #fff;
   --selected-depth: 0 0 0 1px rgb(25 28 39 / 8%), 0 1px 2px rgb(25 28 39 / 7%);
   --focus: var(--brand);
   --action: var(--brand);
   --action-hover: var(--brand-ink);
 
-  /* A white face, one crisp edge and a short drop read as raised without looking heavy. */
+  /* A white face, one crisp edge and a short drop read as raised without looking heavy.
+     Edges are inset so controls end exactly on the column they sit in. */
   --control-face: linear-gradient(#fff, #f6f6f8);
   --control-face-hover: linear-gradient(#fafafb, #eeeef1);
-  --control-depth: 0 0 0 1px rgb(25 28 39 / 13%), 0 1px 2px rgb(25 28 39 / 9%);
+  --control-depth: inset 0 0 0 1px rgb(25 28 39 / 13%), 0 1px 2px rgb(25 28 39 / 9%);
   --quiet-face: var(--control-face);
-  --quiet-depth: 0 0 0 1px rgb(25 28 39 / 10%), 0 1px 1px rgb(25 28 39 / 5%);
+  --quiet-depth: inset 0 0 0 1px rgb(25 28 39 / 10%), 0 1px 1px rgb(25 28 39 / 5%);
   --control-pressed: inset 0 1px 4px rgb(25 28 39 / 17%), inset 0 0 0 1px rgb(25 28 39 / 10%);
   --brand-face: linear-gradient(#1a74e4, #0b62cf);
   --brand-face-hover: linear-gradient(#136ad8, #0a58bb);
-  --brand-depth: inset 0 1px 0 rgb(255 255 255 / 20%), 0 0 0 1px #0a58bb, 0 1px 2px rgb(4 48 104 / 28%);
+  --brand-depth: inset 0 0 0 1px #0a58bb, inset 0 2px 0 rgb(255 255 255 / 18%), 0 1px 2px rgb(4 48 104 / 28%);
   --brand-pressed: inset 0 2px 4px rgb(3 38 84 / 34%), inset 0 0 0 1px var(--brand-ink);
   --status-pending: #e8930c;
   --status-approved: #22a05b;

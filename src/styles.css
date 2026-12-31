@@ -306,7 +306,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .prose, .history-text { margin-top: var(--space-2); line-height: var(--leading-title); max-width: 68ch; }
 .cap { display: flex; align-items: center; gap: var(--space-1-5); }
 /* One outlined table. The rules lead the eye from each label across to its value. */
-.proof { margin-top: var(--space-3); border-radius: var(--radius-xl); box-shadow: var(--quiet-depth); overflow: hidden; }
+.proof { margin-top: var(--space-3); border: 1px solid rgb(25 28 39 / 10%); border-radius: var(--radius-xl); overflow: hidden; }
 .proof-title, .proof-rows > div { padding: var(--space-3) var(--space-4); }
 .proof-title { background: var(--quiet-ground); font-weight: var(--weight-semibold); }
 .proof-rows > div {
@@ -643,7 +643,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .release-card, .release-row { scroll-margin-block: var(--space-4); }
 .lane:only-child { grid-column: 1 / -1; }
 .lane:only-child .cards { grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); }
-.lane h2 { font-size: var(--text-body); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
+.lane h2 { font-size: var(--text-body); font-weight: var(--weight-semibold); margin-bottom: var(--space-0-5); }
 .lane h2 button {
   /* The dot lines up with the card edge below. */
   margin-inline-start: calc(-1 * var(--space-2));
