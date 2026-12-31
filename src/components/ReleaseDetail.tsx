@@ -1,7 +1,8 @@
+import { ArrowLeft, File } from '@wonder-design/icons-react';
 import { useRef } from 'react';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
-import { DateLabel, StatusLabel } from './Labels';
+import { DateLabel, Initials, StatusLabel } from './Labels';
 import { ReviewForm } from './ReviewForm';
 
 export function ReleaseDetail({ release }: { release: Release }) {
@@ -14,7 +15,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
 
   return (
     <article className="detail">
-      <a className="back-link" href="#/">Back to releases</a>
+      <a className="back-link" href="#/"><ArrowLeft size={20} />Back to releases</a>
       <header className="detail-heading">
         <div className="detail-state">
           <span className="release-id">{release.id}</span>
@@ -39,7 +40,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
           <section aria-labelledby="preview-heading">
             <h2 id="preview-heading">Proposed change</h2>
             <figure className="preview">
-              <figcaption>Static preview</figcaption>
+              <figcaption><File size={16} />Static preview</figcaption>
               <div className="proof">
                 <p className="proof-title">{release.preview.title}</p>
                 <dl className="proof-rows">
@@ -47,7 +48,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
                     <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
                   ))}
                 </dl>
-                <p className="proof-action">Button label: “{release.preview.action}”</p>
+                <p className="proof-action">Button label <span>“{release.preview.action}”</span></p>
               </div>
             </figure>
           </section>
@@ -67,6 +68,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
               {history.map((entry, index) => (
                 <li key={index}>
                   <div className="history-meta">
+                    <Initials name={entry.author} />
                     <strong>{entry.author}</strong>
                     <DateLabel date={entry.date} />
                   </div>

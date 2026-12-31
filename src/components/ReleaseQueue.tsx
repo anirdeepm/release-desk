@@ -1,9 +1,10 @@
+import { Search, ChevronRight } from '@wonder-design/icons-react';
 import { useRef } from 'react';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { DateLabel, PriorityLabel, StatusLabel } from './Labels';
+import { DateLabel, Initials, PriorityLabel, StatusLabel } from './Labels';
 
 export type StatusFilter = Status | '';
 
@@ -54,6 +55,7 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
           className="search"
           fieldClassName="field"
           type="search"
+          leadingAddon={<Search size={20} />}
           aria-label="Search releases"
           placeholder="Search releases, people or IDs"
           value={search}
@@ -91,8 +93,9 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
         <>
           <div className="release-columns" aria-hidden="true">
             <span>Release</span>
-            <span>Owner and area</span>
+            <span>Owner</span>
             <span>Review date</span>
+            <span className="priority-column">Priority</span>
             <span>Status</span>
           </div>
           <ul className="release-list" aria-label="Releases">
@@ -106,6 +109,7 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
                 <div className="release-priority"><PriorityLabel priority={release.priority} /></div>
                 <p className="release-description">{release.description}</p>
                 <div className="release-owner">
+                  <Initials name={release.owner} />
                   <span className="sr-only">Owner: </span>{release.owner}
                 </div>
                 <div className="release-area">
@@ -114,6 +118,7 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
                 <div className="release-date">
                   <span className="release-date-label">Review </span><DateLabel date={release.reviewDate} />
                 </div>
+                <ChevronRight className="row-arrow" size={16} />
               </li>
             ))}
           </ul>

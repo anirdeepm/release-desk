@@ -1,3 +1,4 @@
+import { Reset } from '@wonder-design/icons-react';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/base/buttons/button';
@@ -61,8 +62,8 @@ function App() {
     <>
       <header className="masthead">
         <div className="frame">
-          <a className="brand" href="#/">Release Desk</a>
-          <Button variant="secondary" className="reset" onClick={resetDemo}>Reset demo data</Button>
+          <a className="brand" href="#/"><img width="24" height="24" src="./desk.svg" alt="" />Release Desk</a>
+          <Button variant="secondary" className="reset" onClick={resetDemo}><Reset size={16} />Reset demo data</Button>
         </div>
       </header>
       <main ref={main} className="frame">

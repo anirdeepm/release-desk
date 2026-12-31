@@ -6,6 +6,9 @@
 :root {
   --canvas: #f8f8f5;
   --surface: #ffffff;
+  --count: #eaece8;
+  --selection: #e3e9ff;
+  --row-hover: #f5f7ff;
   --proof: #efefea;
   --ink: #202323;
   --secondary: #565d62;
