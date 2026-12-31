@@ -350,13 +350,15 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   padding-block: var(--space-3) 0;
   color: var(--text);
 }
-.review-form .notice :is(span, a) { display: flex; align-items: center; gap: var(--space-2); }
-.review-form .notice span svg { color: var(--green-ink); }
+.review-form .notice :is(span, a) { display: flex; align-items: center; gap: var(--space-1-5); }
+.review-form .notice svg { flex-shrink: 0; }
+/* The glyph is inset in its box: pull it out so its edge meets the link text below. */
+.review-form .notice span svg { color: var(--green-ink); margin-inline: -2px -3px; }
+.review-form .notice a svg { margin-inline-start: -2px; }
 .review-form .notice a {
   color: var(--brand-ink);
   min-height: var(--touch);
   padding-block: var(--space-2);
-  justify-content: space-between;
 }
 .review-form .notice a:hover { text-decoration: underline; }
 @media (hover: hover) {
