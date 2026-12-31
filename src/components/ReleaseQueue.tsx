@@ -9,8 +9,9 @@ import type { Release, Status } from '../releases';
 import { Avatar, DateLabel, PriorityLabel, StatusDot, StatusLabel } from './Labels';
 import { areas, owners, AreaIcon } from './WorkspaceSidebar';
 import type { Filters } from './WorkspaceSidebar';
+import { ViewSwitch } from './ViewSwitch';
+import type { View } from './ViewSwitch';
 
-export type View = 'Board' | 'List';
 export type Sort = 'Review date' | 'Priority' | 'Title';
 
 interface QueueItem {
@@ -25,6 +26,9 @@ interface ReleaseQueueProps {
   onFilter: (patch: Partial<Filters>) => void;
   onClear: () => void;
   view: View;
+  onView: (view: View) => void;
+  /** Small screens keep the layout switch in the top bar and put search first. */
+  narrow: boolean;
   searchRef: RefObject<HTMLInputElement | null>;
   sort: Sort;
   onSort: (sort: Sort) => void;
@@ -52,7 +56,7 @@ export function filterQueue(items: QueueItem[], filters: Filters, sort: Sort) {
   }).sort((a, b) => compare(a.release, b.release, sort));
 }
 
-export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
+export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, onView, narrow, searchRef, sort, onSort }: ReleaseQueueProps) {
   const [showOptions, setShowOptions] = useState(false);
   const { status, owner, area, priority } = filters;
   const optionCount = [owner, area, priority].filter(Boolean).length;
@@ -62,8 +66,77 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
   const queue = useQueueMotion(visible.map(item => item.release.id + item.status).join(), view, query);
   const caughtUp = status === 'Pending review' && counts.get(status) === 0 && !narrowed;
 
+  const searchField = (
+    <Input
+      key="search"
+      ref={searchRef}
+      className="search"
+      fieldClassName="field"
+      type="search"
+      leadingAddon={<Search size={20} />}
+      aria-label="Search releases"
+      placeholder="Search by title, ID, owner…"
+      value={filters.search}
+      onChange={search => onFilter({ search })}
+    />
+  );
+  const filterMenus = (
+    <div key="filters" className="queue-filters" data-expanded={showOptions}>
+      <label className="picker compact-filter" data-label={status ? `${status} (${counts.get(status)})` : `All releases (${items.length})`}>
+        <select aria-label="Status" value={status} onChange={e => onFilter({ status: e.target.value as Filters['status'] })}>
+          <option value="">All releases ({items.length})</option>
+          {statuses.map(value => <option key={value} value={value}>{value} ({counts.get(value)})</option>)}
+        </select>
+        <ChevronDown size={16} />
+      </label>
+      <button type="button" className="options-toggle" aria-expanded={showOptions}
+        title="Filters and sorting" aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
+        <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
+      </button>
+      <div id="queue-options" className="queue-options">
+        <label className="picker compact-filter" data-label={owner || 'All owners'}>
+          <select aria-label="Owner" value={owner} onChange={e => onFilter({ owner: e.target.value })}>
+            <option value="">All owners</option>
+            {owners.map(value => <option key={value}>{value}</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <label className="picker compact-filter" data-label={area || 'All areas'}>
+          <select aria-label="Product area" value={area} onChange={e => onFilter({ area: e.target.value })}>
+            <option value="">All areas</option>
+            {areas.map(value => <option key={value}>{value}</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <label className="picker" data-label={priority ? `${priority} priority` : 'All priorities'}>
+          <Adjust size={20} />
+          <select aria-label="Filter by priority" value={priority}
+            onChange={e => onFilter({ priority: e.target.value as Filters['priority'] })}>
+            <option value="">All priorities</option>
+            {priorities.map(value => <option key={value} value={value}>{value} priority</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <label className="picker sort-picker" data-label={sort}>
+          <ArrowUp size={20} />
+          <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
+            <option>Review date</option>
+            <option>Priority</option>
+            <option>Title</option>
+          </select>
+          <ChevronDown size={16} />
+        </label>
+      </div>
+    </div>
+  );
+
   return (
     <section ref={queue} className="queue" aria-labelledby="queue-title">
+      <div className="queue-toolbar">
+        {narrow ? [searchField, filterMenus] : [filterMenus, searchField]}
+        {!narrow && <ViewSwitch view={view} onView={onView} />}
+      </div>
+
       <div className="queue-heading">
         <h1 id="queue-title" tabIndex={-1}>Review queue</h1>
         <p className="result-count" role="status">
@@ -74,65 +147,6 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
         {(narrowed || status) && visible.length > 0 && (
           <button className="clear-filters" type="button" aria-label="Clear filters" onClick={onClear}>Clear</button>
         )}
-        <Input
-          ref={searchRef}
-          className="search"
-          fieldClassName="field"
-          type="search"
-          leadingAddon={<Search size={20} />}
-          aria-label="Search releases"
-          placeholder="Search by title, ID, owner…"
-          value={filters.search}
-          onChange={search => onFilter({ search })}
-        />
-      </div>
-
-      <div className="queue-filters" data-expanded={showOptions}>
-        <label className="picker compact-filter" data-label={status ? `${status} (${counts.get(status)})` : `All releases (${items.length})`}>
-          <select aria-label="Status" value={status} onChange={e => onFilter({ status: e.target.value as Filters['status'] })}>
-            <option value="">All releases ({items.length})</option>
-            {statuses.map(value => <option key={value} value={value}>{value} ({counts.get(value)})</option>)}
-          </select>
-          <ChevronDown size={16} />
-        </label>
-        <button type="button" className="options-toggle" aria-expanded={showOptions}
-          title="Filters and sorting" aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
-          <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
-        </button>
-        <div id="queue-options" className="queue-options">
-          <label className="picker compact-filter" data-label={owner || 'All owners'}>
-            <select aria-label="Owner" value={owner} onChange={e => onFilter({ owner: e.target.value })}>
-              <option value="">All owners</option>
-              {owners.map(value => <option key={value}>{value}</option>)}
-            </select>
-            <ChevronDown size={16} />
-          </label>
-          <label className="picker compact-filter" data-label={area || 'All areas'}>
-            <select aria-label="Product area" value={area} onChange={e => onFilter({ area: e.target.value })}>
-              <option value="">All areas</option>
-              {areas.map(value => <option key={value}>{value}</option>)}
-            </select>
-            <ChevronDown size={16} />
-          </label>
-          <label className="picker" data-label={priority ? `${priority} priority` : 'All priorities'}>
-            <Adjust size={20} />
-            <select aria-label="Filter by priority" value={priority}
-              onChange={e => onFilter({ priority: e.target.value as Filters['priority'] })}>
-              <option value="">All priorities</option>
-              {priorities.map(value => <option key={value} value={value}>{value} priority</option>)}
-            </select>
-            <ChevronDown size={16} />
-          </label>
-          <label className="picker sort-picker" data-label={sort}>
-            <ArrowUp size={20} />
-            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
-              <option>Review date</option>
-              <option>Priority</option>
-              <option>Title</option>
-            </select>
-            <ChevronDown size={16} />
-          </label>
-        </div>
       </div>
 
       {!visible.length ? (

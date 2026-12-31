@@ -1,9 +1,10 @@
-import { Clipboard, Close, GridLayout, List, Refresh, Sidebar, SidebarRight } from '@wonder-design/icons-react';
-import { useTabMotion, useThumbMotion } from '../motion';
+import { Clipboard, Close, Refresh, Sidebar, SidebarRight } from '@wonder-design/icons-react';
+import { useTabMotion } from '../motion';
 import { releases } from '../releases';
 import type { Status } from '../releases';
 import { StatusDot } from './Labels';
-import type { View } from './ReleaseQueue';
+import { ViewSwitch } from './ViewSwitch';
+import type { View } from './ViewSwitch';
 
 interface TabStripProps {
   tabs: string[];
@@ -24,7 +25,6 @@ export function TabStrip(props: TabStripProps) {
   // Without the sidebar, the strip carries the brand and the reset action.
   const bare = narrow || collapsed;
   const strip = useTabMotion(tabs);
-  const switcher = useThumbMotion(isQueue ? view : '');
   const toggleLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
 
   return (
@@ -58,18 +58,7 @@ export function TabStrip(props: TabStripProps) {
           })}
         </ul>
       </nav>
-      {isQueue && (
-        <div ref={switcher} className="view-switch lu-seg" role="group" aria-label="Queue layout">
-          <button type="button" aria-pressed={view === 'Board'} onClick={() => onView('Board')}>
-            {view === 'Board' && <i className="thumb" />}
-            <GridLayout size={20} /><span>Board</span>
-          </button>
-          <button type="button" aria-pressed={view === 'List'} onClick={() => onView('List')}>
-            {view === 'List' && <i className="thumb" />}
-            <List size={20} /><span>List</span>
-          </button>
-        </div>
-      )}
+      {isQueue && narrow && <ViewSwitch view={view} onView={onView} />}
       {bare && (
         <button className="icon-button reset" type="button" aria-label="Reset demo data" title="Reset demo data"
           onClick={props.onReset}>

@@ -6,7 +6,8 @@ import type { Filters } from './components/WorkspaceSidebar';
 import { TabStrip } from './components/TabStrip';
 import { ReleaseDetail } from './components/ReleaseDetail';
 import { filterQueue, ReleaseQueue } from './components/ReleaseQueue';
-import type { View, Sort } from './components/ReleaseQueue';
+import type { Sort } from './components/ReleaseQueue';
+import type { View } from './components/ViewSwitch';
 import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
 import { markReviewed, useViewTransition } from './motion';
@@ -165,6 +166,8 @@ function App() {
           <p className="notice reset-notice" role="status">{resetNotice}</p>
           {isQueue && (
             <ReleaseQueue
+              onView={setView}
+              narrow={narrow}
               items={items}
               counts={counts}
               filters={filters}

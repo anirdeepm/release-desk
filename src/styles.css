@@ -550,28 +550,22 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .tab:first-child[data-active="true"] a svg { color: var(--text); }
 
 /* Queue toolbar */
-.queue-heading, .queue-filters { padding-inline: var(--inset); }
-.queue { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; }
-.queue > * { grid-column: 1 / -1; }
-.queue > .queue-heading { grid-column: 1; min-height: 76px; }
-.queue > .queue-filters { grid-column: 2; }
-.workspace[data-framed="false"] .queue > :is(.queue-heading, .queue-filters) { grid-column: 1 / -1; }
-.queue-heading h1 { white-space: nowrap; font-size: var(--text-heading); letter-spacing: var(--tracking-title); }
-.queue-heading .search { min-width: 0; width: min(280px, 100%); margin-inline-start: auto; }
-/* With room to spare, search sits midway between the title and the menus, so the gaps
-   match. The menus are about 126px wider than the title, hence the shift. The width leaves
-   space for Clear to appear without moving anything. */
-@container workspace (min-width: 936px) {
-  .queue > .queue-heading { grid-column: 1 / -1; grid-row: 1; position: relative; }
-  .queue-heading .search {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    translate: -50% -50%;
-    width: min(420px, 100% - 674px);
-  }
-  .workspace[data-framed="true"] .queue > .queue-filters { grid-row: 1; }
-  .workspace[data-framed="true"] .queue-heading .search { margin-inline-start: -63px; }
+/* Menus, search and the layout switch share one row. The title sits below it, on the edge of the first column. */
+.queue-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-5) var(--inset) 0;
 }
+.queue-toolbar .search { flex: 1 1 200px; min-width: 0; max-width: 420px; }
+/* Search floats midway between its neighbors, so the gaps match. The menus keep their
+   default width, so picking a shorter option doesn't nudge it. */
+.workspace[data-framed="true"] :is(.queue-toolbar, .queue-filters) { flex-wrap: nowrap; }
+.workspace[data-framed="true"] .queue-filters { flex-shrink: 0; min-width: 271px; }
+.queue-heading { min-height: var(--control-md); margin-block: var(--space-6) var(--space-3); padding-inline: var(--inset); }
+.queue-heading h1 { white-space: nowrap; font-size: var(--text-heading); letter-spacing: var(--tracking-title); }
 .search .field { background: var(--surface); box-shadow: var(--shadow-control); }
 .search .field:focus-within svg { color: var(--brand); }
 .result-count, .lane .count {
@@ -597,9 +591,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 }
 .queue-options { display: contents; }
 .options-toggle { display: none; }
-.queue-filters { min-height: 76px; padding-block: var(--space-2); flex-wrap: wrap; gap: var(--space-2); }
-.workspace[data-framed="true"] .queue-filters { padding-inline-start: 0; }
-.workspace[data-framed="false"] .queue-filters { min-height: 0; padding-block: 0 var(--space-3); }
+.queue-filters { flex-wrap: wrap; gap: var(--space-2); }
 .picker {
   position: relative;
   display: flex;
@@ -633,7 +625,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-8) var(--space-5);
   align-items: start;
-  padding: var(--space-1) var(--inset) var(--space-12);
+  padding: 0 var(--inset) var(--space-12);
 }
 .lane[data-pending="true"] .count { background: var(--yellow-tint); color: var(--yellow-ink); box-shadow: var(--tint-ring); }
 @container workspace (min-width: 936px) {
@@ -736,7 +728,6 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 }
 @container workspace (max-width: 1040px) {
   .queue, .detail, .unavailable { --inset: var(--space-6); }
-  .workspace[data-framed="true"] .queue-heading { padding-inline-end: var(--space-2); }
   .board { gap: var(--space-8) var(--space-4); }
   .release-card { padding: var(--space-4); }
   .release-columns, .release-row {
@@ -750,7 +741,6 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   .review-panel { padding-inline-start: var(--space-6); }
 }
 @container workspace (max-width: 935px) {
-  .workspace[data-framed="true"] .queue-heading .search { width: 240px; }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .review-panel { border-inline-start: 0; border-top: var(--divider); padding: var(--space-8) 0 0; }
@@ -767,9 +757,10 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 @container workspace (max-width: 719px) {
   .queue, .detail, .unavailable { --inset: var(--space-4); }
   .release-columns { display: none; }
-  .queue > .queue-heading { grid-column: 1 / -1; flex-wrap: wrap; min-height: 0; padding-block: var(--space-3) var(--space-2); }
-  .queue-heading .search { width: 100%; }
-  .queue-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--space-3); }
+  .queue-toolbar { padding-top: var(--space-3); }
+  .queue-toolbar .search { flex-basis: 100%; max-width: none; }
+  .queue-heading { margin-top: var(--space-5); }
+  .queue-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; }
   .options-toggle {
     display: inline-flex;
     align-items: center;
@@ -788,9 +779,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
     grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
     gap: var(--space-2);
   }
-  /* Kept within the title's line so the row holds its size when this appears. */
-  .clear-filters { margin-inline-start: auto; margin-block: calc(-1 * var(--space-1)); min-height: var(--control-md); }
-  .board { padding-top: var(--space-1); }
+  .clear-filters { margin-inline-start: auto; min-height: var(--control-md); }
   .release-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-block: var(--inset); }
   .release-person { display: contents; }
   .release-title, .release-description { flex-basis: 100%; }
