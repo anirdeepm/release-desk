@@ -658,6 +658,9 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   flex-wrap: wrap;
 }
 .card-foot > span { gap: var(--space-1); }
+/* Numerals stand at capital height, so a date needs a smaller size to look equal to words. */
+.card-foot time, .release-date time { font-size: var(--text-meta); }
+.card-foot time { translate: 0 1px; } /* Share the area label's baseline. */
 /* Optical corrections, measured against the capitals beside each icon. The card
    icon also hangs left so its drawn edge meets the text column above. */
 .card-foot svg { translate: 0 .5px; margin-inline-start: -2px; }
