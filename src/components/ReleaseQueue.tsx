@@ -85,7 +85,7 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
           </select>
         </label>
         <p className="result-count" role="status">
-          {`Showing ${visible.length} of ${items.length} releases`}
+          <span className="sr-only">Showing </span>{`${visible.length} of ${items.length} releases`}
         </p>
       </div>
 

@@ -258,9 +258,14 @@ main.frame { padding-block: 36px 64px; }
   @keyframes settle { from { opacity: 0; transform: translateY(2px); } }
 }
 
+@media (min-width: 720px) and (max-width: 999px) {
+  .release-columns, .release-row { column-gap: 12px; grid-template-columns: minmax(0, 1fr) 104px 112px 152px; }
+  .queue-filters { column-gap: 12px; }
+  .status-filters { gap: 14px; }
+}
+
 @media (max-width: 899px) {
   .frame { padding-inline: 20px; }
-  .release-columns, .release-row { column-gap: 16px; grid-template-columns: minmax(0, 1fr) 104px 112px 152px; }
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
