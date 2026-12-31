@@ -1,11 +1,10 @@
 /* light-ui tokens. Generated together with tokens.json: change both or neither.
    m = measured on the Pinterest board (sizes normalised so body text = 14px).
    c = completed: added to finish a scale or to pass contrast. */
-@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
   color-scheme: light;
-  --font-sans: "Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* color.neutral */

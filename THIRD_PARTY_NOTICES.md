@@ -36,9 +36,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Light UI and Inter
+## Light UI
 
-The supplied Light UI kit provided the styles in `src/styles/light-ui/` and the locally bundled [Inter](https://rsms.me/inter/) variable font. Inter is distributed under the [SIL Open Font License 1.1](public/inter-license.txt).
+The supplied Light UI kit provided the styles in `src/styles/light-ui/`.
 
 ## Wonder Icons
 
@@ -76,3 +76,7 @@ SOFTWARE.
 ## Owner avatars
 
 Owner faces are requested at runtime from the [Tapback Memoji API](https://github.com/Wimell/Tapback-Memojis). The service's code is MIT licensed, but the images are Apple Memoji renders, which that license cannot cover. No image files are included in this repository's source. Initials are shown if the service is unavailable.
+
+## Timeless Sans
+
+`src/styles/fonts/` holds the Timeless Sans variable webfont published at https://timeless.co/type, unmodified. Copyright 2026 Timeless Ventures Private Limited, designed by Sandeep Prabhakaran and Samuel Oakes. They are used under the [Timeless Free Font License](public/timeless-license.txt), which allows embedding in a website and its repository when a copy of the license travels with them. It is not an open-source license: the font may not be modified, renamed or redistributed on their own.

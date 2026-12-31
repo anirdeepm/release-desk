@@ -167,7 +167,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
           <h2>
             <button type="button" aria-pressed={status === value} data-status={value}
               onClick={() => onFilter({ status: status === value ? '' : value })}>
-              <span className="lane-symbol"><StatusIcon status={value} size={20} /></span>
+              <StatusIcon status={value} size={20} />
               {value}
               <span className="count">{entries.length}</span>
             </button>

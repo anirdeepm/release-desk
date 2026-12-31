@@ -17,6 +17,10 @@ Try **Pending review → Scheduled report delivery**. Compare the send time with
 
 The sidebar sits on a grey frame and the workspace is inset from it. Opened releases become tabs, up to four, so a reviewer can move between proposals without losing the queue. Collapsing the sidebar moves its filters into the toolbar. Short GSAP transitions mark view changes and sorting, and are skipped when reduced motion is set.
 
+## Type and color
+
+One family, Timeless Sans, is used throughout, with tabular figures for dates and counts. Text is a cool charcoal rather than black.
+
 ## Run locally
 
 Use Node.js 22.12 or newer and npm. From the repository root run `npm ci`, then `npm run dev`. Open the URL Vite prints. For a production check run `npm run build` followed by `npm run preview`.
@@ -43,7 +47,7 @@ These were emulated viewports. The local WebKit mouse driver reported off-page c
 
 - Based on [Neander’s starter](https://github.com/neanderhq/neander-design-engineering-assignment/tree/starter-v1). Its original [README](https://github.com/neanderhq/neander-design-engineering-assignment/blob/starter-v1/README.md) describes the assignment and demo behavior.
 - In T3 Code, Codex GPT-6.3 Astra audited the starter, directed the redesign, implemented the board, sidebar, visual system and responsive refinements, and reviewed the result. Claude Opus 5.6 implemented the React workflow, BoardUI integration and functional tests. Both used the supplied planning notes and [Jakub Krehel’s interface skills](https://github.com/jakubkrehel/skills).
-- [BoardUI Free](https://www.boardui.com/license) Button, Input and Textarea with Tailwind v4, [Wonder Icons](https://wonder.design/icons) and locally bundled [Inter](https://rsms.me/inter/). See [third-party notices](THIRD_PARTY_NOTICES.md) and the [font license](public/inter-license.txt).
+- [BoardUI Free](https://www.boardui.com/license) Button, Input and Textarea with Tailwind v4, [Wonder Icons](https://wonder.design/icons) and [Timeless Sans](https://timeless.co/type). See [third-party notices](THIRD_PARTY_NOTICES.md) and the [font license](public/timeless-license.txt).
 - The supplied Light UI skill informed the neutral canvas, inset filters, tinted status labels and static preview. The stacked sheets and check mark are an original Release Desk symbol. No reference images ship with the app.
 - A supplied Lightfield screenshot curated by Mobbin informed the column layout, and a supplied agent-workspace screenshot informed the framed shell, tab strip and sidebar.
 - Claude Code built that shell and its tests.

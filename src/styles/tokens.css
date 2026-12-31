@@ -1,6 +1,25 @@
+/* Timeless Sans, https://timeless.co/type. License: public/timeless-license.txt. */
+@font-face { font-family: "Timeless Sans"; src: url(fonts/TimelessSansVF.woff2) format("woff2"); font-weight: 300 800; font-display: swap; }
+/* Arial stretched to the same metrics, so text barely moves when the webfont arrives. */
+@font-face { font-family: "Timeless Fallback"; src: local(Arial); ascent-override: 94.81%; descent-override: 24.47%; line-gap-override: 0%; size-adjust: 101.54%; }
+
+/* One sans family throughout. */
+:root {
+  --font-sans: "Timeless Sans", "Timeless Fallback", ui-sans-serif, system-ui, sans-serif;
+  /* Timeless needs less negative tracking than Inter did. */
+  --tracking-body: 0em;
+  --tracking-title: -0.004em;
+  --tracking-display: -0.012em;
+
+  /* Cool charcoal in place of near-black. Tertiary stays above 4.5:1 on every ground. */
+  --text: #2d3038;
+  --text-secondary: #535761;
+  --text-tertiary: #666a74;
+}
+
 /* Bind BoardUI controls to the same Light UI palette as the queue. */
 :root {
-  --font-inter: "Inter";
+  --font-inter: var(--font-sans);
   --color-text-primary: var(--text);
   --color-text-secondary: var(--text-secondary);
   --color-text-tertiary: var(--text-tertiary);
@@ -27,7 +46,7 @@
   --brand-ink: #2344b9;
   --brand-wash: #e7edff;
   --brand-edge: #c6d3ff;
-  --brand-contrast: #19213b;
+  --brand-contrast: #2c3352;
   --focus: var(--brand);
   --action: var(--brand);
   --action-hover: var(--brand-ink);
