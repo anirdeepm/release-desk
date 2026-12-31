@@ -2,7 +2,7 @@ import { ArrowLeft, Eye } from '@wonder-design/icons-react';
 import { useRef } from 'react';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
-import { Avatar, DateLabel, StatusLabel } from './Labels';
+import { Avatar, DateLabel, PriorityLabel, StatusLabel } from './Labels';
 import { ReviewForm, type ReviewNavigation } from './ReviewForm';
 
 export function ReleaseDetail({ release, ...navigation }: { release: Release } & ReviewNavigation) {
@@ -31,7 +31,7 @@ export function ReleaseDetail({ release, ...navigation }: { release: Release } &
             <h1 tabIndex={-1}>{release.title}</h1>
             <p>{release.description}</p>
             <dl className="detail-meta">
-              <div><dt>Priority</dt><dd>{release.priority}</dd></div>
+              <div><dt>Priority</dt><dd><PriorityLabel priority={release.priority} /></dd></div>
               <div><dt>Owner</dt><dd>{release.owner}</dd></div>
               <div><dt>Area</dt><dd>{release.area}</dd></div>
               <div><dt>Review date</dt><dd><DateLabel date={release.reviewDate} /></dd></div>

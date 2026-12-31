@@ -192,7 +192,18 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 }
 .release-description { grid-area: description; }
 .release-status { grid-area: status; }
-.status { --wonder-icon-accent: currentColor; gap: var(--space-1); padding-inline: var(--space-1-5) var(--space-2); vertical-align: middle; }
+.status-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--status-color);
+}
+.status-dot[data-status='Pending review'] { --status-color: var(--status-pending); }
+.status-dot[data-status='Approved'] { --status-color: var(--status-approved); }
+.status-dot[data-status='Draft'] { --status-color: var(--status-draft); }
+.status-dot[data-status='Changes requested'] { --status-color: var(--status-changes); }
+.status { gap: var(--space-1-5); padding-inline: var(--space-1-5) var(--space-2); vertical-align: middle; }
 .release-priority { grid-area: priority; }
 .priority { display: inline-flex; align-items: center; gap: var(--space-1-5); }
 .priority-meter { display: flex; align-items: end; gap: var(--space-0-5); }
@@ -280,6 +291,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   line-height: var(--leading-meta);
   color: var(--text-tertiary);
 }
+.detail-meta .priority { color: inherit; }
 .detail-meta dd { margin-top: var(--space-1); font-weight: var(--weight-medium); font-size: var(--text-dense); }
 .prose, .history-text { margin-top: var(--space-2); line-height: var(--leading-title); max-width: 68ch; }
 .preview { margin-top: var(--space-3); }
@@ -451,7 +463,9 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   text-decoration: none;
   transition: background-color var(--motion-fast) var(--motion-ease);
 }
-.workspace-sidebar .lu-row svg { color: var(--status-ink, var(--text-secondary)); }
+.workspace-sidebar .lu-row svg { color: var(--text-secondary); }
+/* Centered on the 16px icon column. */
+.workspace-sidebar .lu-row .status-dot { margin-inline: var(--space-1); }
 .workspace-sidebar .lu-row .avatar { width: 22px; height: 22px; margin-inline: -3px; }
 .workspace-sidebar .lu-row:is([aria-pressed="true"], [aria-current="page"]) {
   box-shadow: var(--tint-ring);
@@ -512,8 +526,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   font-size: var(--text-dense);
   text-decoration: none;
 }
-.tab a svg { flex-shrink: 0; color: var(--status-ink, currentColor); }
-.tab .status-icon[data-status] { color: var(--status-ink); }
+.tab a svg { flex-shrink: 0; }
 .tab a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tab a:has(+ button) { padding-inline-end: var(--space-1); }
 .tab button {
@@ -611,12 +624,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   text-align: start;
   letter-spacing: var(--tracking-title);
 }
-[data-status='Approved'] { --status-ink: var(--green-ink); }
-[data-status='Pending review'] { --status-ink: var(--yellow-ink); }
-[data-status='Changes requested'] { --status-ink: var(--red-ink); }
-[data-status='Draft'] { --status-ink: var(--violet-ink); }
 .lane h2 button[aria-pressed="true"] { background: var(--selected-face); box-shadow: var(--selected-depth); }
-.lane h2 button svg { color: var(--status-ink); }
 .cards { display: grid; gap: var(--space-3); }
 .release-card {
   position: relative;

@@ -1,7 +1,7 @@
 import { Clipboard, Close, GridLayout, List, Refresh, Sidebar, SidebarRight } from '@wonder-design/icons-react';
 import { releases } from '../releases';
 import type { Status } from '../releases';
-import { StatusIcon } from './Labels';
+import { StatusDot } from './Labels';
 import type { View } from './ReleaseQueue';
 
 interface TabStripProps {
@@ -44,8 +44,8 @@ export function TabStrip(props: TabStripProps) {
             const release = releases.find(item => item.id === id)!;
             return (
               <li className="tab" key={id} data-active={id === activeId}>
-                <a href={`#/releases/${id}`} aria-current={id === activeId ? 'page' : undefined} title={release.title}>
-                  <StatusIcon status={props.statusOf(id)} /><span>{release.title}</span>
+                <a href={`#/releases/${id}`} aria-current={id === activeId ? 'page' : undefined} title={`${release.title} · ${props.statusOf(id)}`}>
+                  <StatusDot status={props.statusOf(id)} /><span>{release.title}</span>
                 </a>
                 <button type="button" aria-label={`Close ${release.title}`} onClick={() => props.onClose(id)}>
                   <Close size={16} />

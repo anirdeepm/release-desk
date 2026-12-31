@@ -1,7 +1,7 @@
 import { Bell, Card, Clipboard, File, Grid, Mail, Members, Refresh, Search } from '@wonder-design/icons-react';
 import { releases, statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { Avatar, StatusIcon } from './Labels';
+import { Avatar, StatusDot } from './Labels';
 
 export const areas = [...new Set(releases.map(item => item.area))].sort();
 export const owners = [...new Set(releases.map(item => item.owner))].sort();
@@ -59,7 +59,7 @@ export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, 
           {statuses.map(status => (
             <button key={status} type="button" className="lu-row" data-status={status}
               aria-pressed={filters.status === status} onClick={() => onFilter({ status })}>
-              <StatusIcon status={status} />{status}<span className="count">{counts.get(status)}</span>
+              <StatusDot status={status} />{status}<span className="count">{counts.get(status)}</span>
             </button>
           ))}
         </div>

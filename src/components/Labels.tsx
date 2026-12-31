@@ -1,4 +1,3 @@
-import { CircleCheckFilled, ClockBadge, Comment, Pencil } from '@wonder-design/icons-react';
 import { useState } from 'react';
 import type { Release, Status } from '../releases';
 
@@ -11,21 +10,20 @@ export function DateLabel({ date }: { date: string }) {
   return <time dateTime={date}>{dateFormatter.format(new Date(date))}</time>;
 }
 
-const states = {
-  'Pending review': { icon: ClockBadge, tint: 'yellow' },
-  Approved: { icon: CircleCheckFilled, tint: 'green' },
-  Draft: { icon: Pencil, tint: 'violet' },
-  'Changes requested': { icon: Comment, tint: 'red' },
-} satisfies Record<Status, { icon: typeof CircleCheckFilled; tint: string }>;
+const tints: Record<Status, string> = {
+  'Pending review': 'yellow',
+  Approved: 'green',
+  Draft: 'violet',
+  'Changes requested': 'red',
+};
 
-export function StatusIcon({ status, size = 16 }: { status: Status; size?: 16 | 20 }) {
-  const Icon = states[status].icon;
-  return <Icon className="status-icon" data-status={status} size={size} />;
+// Always shown beside the status name, or beside a title that carries it.
+export function StatusDot({ status }: { status: Status }) {
+  return <i className="status-dot" data-status={status} aria-hidden="true" />;
 }
 
 export function StatusLabel({ status }: { status: Status }) {
-  const { icon: Icon, tint } = states[status];
-  return <span className={`status lu-tag ${tint}`}><Icon size={16} />{status}</span>;
+  return <span className={`status lu-tag ${tints[status]}`}><StatusDot status={status} />{status}</span>;
 }
 
 // Memoji-style faces come from the Tapback API (https://github.com/Wimell/Tapback-Memojis).

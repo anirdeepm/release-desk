@@ -6,7 +6,7 @@ import { Input } from '@/components/base/input/input';
 import { useSortTransition } from '../motion';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { Avatar, DateLabel, PriorityLabel, StatusIcon, StatusLabel } from './Labels';
+import { Avatar, DateLabel, PriorityLabel, StatusDot, StatusLabel } from './Labels';
 import { areas, owners, AreaIcon } from './WorkspaceSidebar';
 import type { Filters } from './WorkspaceSidebar';
 
@@ -174,7 +174,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
           <h2>
             <button type="button" aria-pressed={status === value} data-status={value}
               onClick={() => onFilter({ status: status === value ? '' : value })}>
-              <StatusIcon status={value} size={20} />
+              <StatusDot status={value} />
               {value}
               <span className="count">{entries.length}</span>
             </button>
