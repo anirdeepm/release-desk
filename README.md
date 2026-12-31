@@ -21,7 +21,7 @@ The sidebar sits on a grey frame and the workspace is inset from it. Opened rele
 
 ## Type and color
 
-One family, Timeless Sans, is used throughout, with tabular figures for dates and counts. Cool charcoal text and light selected tabs keep the focus on the work. Lanes and selections are neutral, and amber marks the pending count. Blue is kept for the mark, Approve, progress, links and focus.
+One family, Timeless Sans, is used throughout, with its natural figures for dates and IDs. Cool charcoal text and light selected tabs keep the focus on the work. Lanes and selections are neutral, and amber marks the pending count. Blue is kept for the mark, Approve, progress, links and focus.
 
 ## Run locally
 

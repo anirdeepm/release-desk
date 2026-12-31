@@ -16,7 +16,9 @@ h1 { width: fit-content; max-width: 100%; }
 h2 { font-size: var(--text-title); line-height: var(--leading-title); letter-spacing: var(--tracking-title); }
 a { color: var(--blue-ink); text-underline-offset: var(--space-1); }
 button, select { cursor: pointer; }
-time, .count, .result-count { font-variant-numeric: tabular-nums; }
+.count, .result-count { font-variant-numeric: tabular-nums; }
+/* Timeless spaces tabular digits widely, so dates and IDs keep its natural figures. */
+time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.005em; }
 .lu svg { stroke: none; } /* Wonder supplies filled paths at native sizes. */
 .lu svg[width="20"] path[fill="currentColor"] { stroke: currentColor; stroke-width: .3; }
 .lu svg[width='24'] { width: var(--control-xs); height: var(--control-xs); }
@@ -183,9 +185,8 @@ time, .count, .result-count { font-variant-numeric: tabular-nums; }
   border-radius: var(--radius-md);
 }
 .release-id {
-  letter-spacing: 0.01em;
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  font-size: var(--text-dense);
+  line-height: var(--leading-dense);
   color: var(--text-tertiary);
   white-space: nowrap;
 }
@@ -295,7 +296,7 @@ time, .count, .result-count { font-variant-numeric: tabular-nums; }
   padding-block: var(--space-1-5);
   color: var(--text-secondary);
 }
-.proof-rows dd, .proof-action span { color: var(--text); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.proof-rows dd, .proof-action span { color: var(--text); font-weight: var(--weight-medium); }
 .proof-action { border-top: var(--divider); padding-block: var(--space-3) 0; margin-top: var(--space-2); }
 
 /* Discussion and decision */
@@ -629,7 +630,7 @@ time, .count, .result-count { font-variant-numeric: tabular-nums; }
 .release-card .release-title a { margin: 0; }
 .release-card .release-title a::after { border-radius: var(--radius-xl); }
 .release-card .release-description { line-height: var(--leading-body); margin-bottom: var(--space-3); }
-.release-card .priority { font-size: var(--text-meta); }
+.release-card .priority { font-size: var(--text-dense); }
 .card-owner { font-size: var(--text-dense); margin-top: auto; }
 .card-owner .avatar { width: var(--control-sm); height: var(--control-sm); }
 .card-foot {
@@ -637,8 +638,8 @@ time, .count, .result-count { font-variant-numeric: tabular-nums; }
   border-top: var(--divider);
   padding-top: var(--space-2);
   color: var(--text-secondary);
-  font-size: var(--text-meta);
-  line-height: var(--leading-meta);
+  font-size: var(--text-dense);
+  line-height: var(--leading-dense);
   flex-wrap: wrap;
 }
 .card-foot > span { gap: var(--space-1); }
