@@ -88,7 +88,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
       </div>
 
       <div className="queue-filters" data-expanded={showOptions}>
-        <label className="picker compact-filter">
+        <label className="picker compact-filter" data-label={status ? `${status} (${counts.get(status)})` : `All releases (${items.length})`}>
           <select aria-label="Status" value={status} onChange={e => onFilter({ status: e.target.value as Filters['status'] })}>
             <option value="">All releases ({items.length})</option>
             {statuses.map(value => <option key={value} value={value}>{value} ({counts.get(value)})</option>)}
@@ -100,21 +100,21 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
         </button>
         <div id="queue-options" className="queue-options">
-          <label className="picker compact-filter">
+          <label className="picker compact-filter" data-label={owner || 'All owners'}>
             <select aria-label="Owner" value={owner} onChange={e => onFilter({ owner: e.target.value })}>
               <option value="">All owners</option>
               {owners.map(value => <option key={value}>{value}</option>)}
             </select>
             <ChevronDown size={16} />
           </label>
-          <label className="picker compact-filter">
+          <label className="picker compact-filter" data-label={area || 'All areas'}>
             <select aria-label="Product area" value={area} onChange={e => onFilter({ area: e.target.value })}>
               <option value="">All areas</option>
               {areas.map(value => <option key={value}>{value}</option>)}
             </select>
             <ChevronDown size={16} />
           </label>
-          <label className="picker">
+          <label className="picker" data-label={priority ? `${priority} priority` : 'All priorities'}>
             <Adjust size={20} />
             <select aria-label="Filter by priority" value={priority}
               onChange={e => onFilter({ priority: e.target.value as Filters['priority'] })}>
@@ -123,7 +123,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
             </select>
             <ChevronDown size={16} />
           </label>
-          <label className="picker sort-picker">
+          <label className="picker sort-picker" data-label={sort}>
             <ArrowUp size={20} />
             <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
               <option>Review date</option>
