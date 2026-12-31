@@ -629,7 +629,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-8) var(--space-5);
   align-items: start;
-  padding: 0 var(--inset) var(--space-12);
+  padding: var(--space-4) var(--inset) var(--space-12);
 }
 .lane[data-pending="true"] .count { background: var(--yellow-tint); color: var(--yellow-ink); box-shadow: var(--tint-ring); }
 @container workspace (min-width: 936px) {
@@ -662,7 +662,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   transition: box-shadow var(--motion-fast) var(--motion-ease);
 }
 .card-line { justify-content: space-between; }
-.release-card .release-title { margin-block: var(--space-4) var(--space-1-5); }
+.release-card .release-title { margin-block: var(--space-4) var(--space-1-5); font-size: 15px; letter-spacing: -0.012em; }
 .release-card .release-title a { margin: 0; }
 .release-card .release-title a::after { border-radius: var(--radius-xl); }
 .release-card .release-description { line-height: var(--leading-body); margin-bottom: var(--space-4); }
