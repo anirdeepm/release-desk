@@ -36,9 +36,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Geist
+## Light UI and Inter
 
-Variable font bundled from the `@fontsource-variable/geist` npm package under the SIL Open Font License 1.1. The license text ships with the package at `node_modules/@fontsource-variable/geist/LICENSE`. Typeface by Vercel, https://vercel.com/font.
+The supplied Light UI kit provided the styles in `src/styles/light-ui/` and the locally bundled [Inter](https://rsms.me/inter/) variable font. Inter is distributed under the [SIL Open Font License 1.1](public/inter-license.txt).
 
 ## Wonder Icons
 

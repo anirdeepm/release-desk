@@ -47,9 +47,15 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
   }
 
   return (
-    <>
+    <section className="queue lu-card" aria-labelledby="queue-title">
       <div className="queue-heading">
-        <h1 tabIndex={-1}>Releases</h1>
+        <h1 id="queue-title" tabIndex={-1}>Release queue</h1>
+        <p className="result-count" role="status">
+          <span className="sr-only">Showing </span>
+          {filter || query ? `${visible.length} of ${items.length} releases` : `${items.length} releases`}
+        </p>
+      </div>
+      <div className="queue-filters">
         <Input
           ref={searchInput}
           className="search"
@@ -57,14 +63,11 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
           type="search"
           leadingAddon={<Search size={20} />}
           aria-label="Search releases"
-          placeholder="Search releases, people or IDs"
+          placeholder="Search title, owner or ID"
           value={search}
           onChange={onSearch}
         />
-      </div>
-
-      <div className="queue-filters">
-        <div className="status-filters" role="group" aria-label="Filter by status">
+        <div className="status-filters lu-seg" role="group" aria-label="Filter by status">
           {filters.map(({ value, label, count }) => (
             <button
               key={label}
@@ -84,16 +87,13 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
             ))}
           </select>
         </label>
-        <p className="result-count" role="status">
-          <span className="sr-only">Showing </span>{`${visible.length} of ${items.length} releases`}
-        </p>
       </div>
 
       {visible.length > 0 ? (
         <>
-          <div className="release-columns" aria-hidden="true">
+          <div className="release-columns lu-meta" aria-hidden="true">
             <span>Release</span>
-            <span>Owner</span>
+            <span>Owner &amp; area</span>
             <span>Review date</span>
             <span className="priority-column">Priority</span>
             <span>Status</span>
@@ -125,12 +125,13 @@ export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: Rele
         </>
       ) : (
         <div className="empty">
+          <div className="empty-mark" aria-hidden="true"><Search size={24} /></div>
           <h2>No matching releases</h2>
           <p>{describeFilters(search.trim(), filter)}</p>
           <Button variant="secondary" className="button" onClick={clearFilters}>Clear filters</Button>
         </div>
       )}
-    </>
+    </section>
   );
 }
 

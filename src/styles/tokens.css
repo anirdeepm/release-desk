@@ -1,57 +1,22 @@
-/*
- * Release Desk tokens. Change a color here and both the app styles and the
- * BoardUI components follow, because the BoardUI semantic tokens below point
- * at the same values. Import after styles/theme.css.
- */
+/* Bind BoardUI controls to the same Light UI palette as the queue. */
 :root {
-  --canvas: #f8f8f5;
-  --surface: #ffffff;
-  --count: #eaece8;
-  --selection: #e3e9ff;
-  --row-hover: #f5f7ff;
-  --proof: #efefea;
-  --ink: #202323;
-  --secondary: #565d62;
-  --divider: #e2e4df;
-  --control-edge: #808681;
-  --accent: #344dc3;
-  --accent-hover: #293da1;
-  --focus: #294ac7;
-  --danger: #953e2f;
-
-  --pending-ink: #684708;
-  --pending-tint: #fff3d5;
-  --approved-ink: #186044;
-  --approved-tint: #e4f5ec;
-  --changes-ink: #953e2f;
-  --changes-tint: #fcebe5;
-  --draft-ink: #505860;
-  --draft-tint: #eceff1;
-
-  --radius-status: 6px;
-  --radius-control: 8px;
-  --radius-preview: 12px;
-
-  /* BoardUI reads its typeface from --font-inter. */
-  --font-inter: 'Geist Variable';
-
-  --color-text-primary: var(--ink);
-  --color-text-secondary: var(--secondary);
-  --color-text-tertiary: var(--secondary);
-  --color-text-placeholder: var(--secondary);
-  --color-text-error-primary: var(--danger);
-  --color-text-error-placeholder: var(--danger);
+  --font-inter: "Inter";
+  --color-text-primary: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-placeholder: var(--text-tertiary);
+  --color-text-error-primary: var(--red-ink);
+  --color-text-error-placeholder: var(--red-ink);
   --color-background-full: var(--canvas);
   --color-background-primary-default: var(--surface);
-  --color-background-primary-hover: #f1f2ee;
-  --color-background-primary-active: #e8eae4;
+  --color-background-primary-hover: var(--hover);
+  --color-background-primary-active: var(--selected);
   --color-background-tertiary-default: var(--surface);
   --color-background-tertiary-error: var(--surface);
-  --color-border-button-default: var(--control-edge);
-  --color-border-button-hover: var(--secondary);
-  --color-border-button-active: var(--accent);
+  --color-border-button-default: var(--border-strong);
+  --color-border-button-hover: var(--text-tertiary);
+  --color-border-button-active: var(--action);
   --color-border-focus-ring: var(--focus);
-  --gradient-button-primary-default: linear-gradient(var(--accent), var(--accent));
-  --gradient-button-primary-hover: linear-gradient(var(--accent-hover), var(--accent-hover));
-  --gradient-button-primary-active: linear-gradient(var(--accent-hover), var(--accent-hover));
+  --touch: 44px;
+  --divider: var(--border-width) solid var(--border-divider);
 }

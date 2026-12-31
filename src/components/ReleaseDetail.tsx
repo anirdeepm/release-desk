@@ -1,4 +1,4 @@
-import { ArrowLeft, File } from '@wonder-design/icons-react';
+import { ArrowLeft, Eye } from '@wonder-design/icons-react';
 import { useRef } from 'react';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
@@ -16,32 +16,31 @@ export function ReleaseDetail({ release }: { release: Release }) {
   return (
     <article className="detail">
       <a className="back-link" href="#/"><ArrowLeft size={20} />Back to releases</a>
-      <header className="detail-heading">
-        <div className="detail-state">
-          <span className="release-id">{release.id}</span>
-          <StatusLabel status={currentStatus(release, reviews)} />
-        </div>
-        <h1 tabIndex={-1}>{release.title}</h1>
-        <p>{release.description}</p>
-        <dl className="detail-meta">
-          <div><dt>Priority</dt><dd>{release.priority}</dd></div>
-          <div><dt>Owner</dt><dd>{release.owner}</dd></div>
-          <div><dt>Area</dt><dd>{release.area}</dd></div>
-          <div><dt>Review date</dt><dd><DateLabel date={release.reviewDate} /></dd></div>
-        </dl>
-      </header>
-
       <div className="detail-grid">
-        <div className="detail-column">
+        <div className="detail-column lu-card">
+          <header className="detail-heading">
+            <div className="detail-state">
+              <span className="release-id">{release.id}</span>
+              <StatusLabel status={currentStatus(release, reviews)} />
+            </div>
+            <h1 tabIndex={-1}>{release.title}</h1>
+            <p>{release.description}</p>
+            <dl className="detail-meta">
+              <div><dt>Priority</dt><dd>{release.priority}</dd></div>
+              <div><dt>Owner</dt><dd>{release.owner}</dd></div>
+              <div><dt>Area</dt><dd>{release.area}</dd></div>
+              <div><dt>Review date</dt><dd><DateLabel date={release.reviewDate} /></dd></div>
+            </dl>
+          </header>
           <section aria-labelledby="context-heading">
             <h2 id="context-heading">Context</h2>
             <p className="prose">{release.context}</p>
           </section>
           <section aria-labelledby="preview-heading">
             <h2 id="preview-heading">Proposed change</h2>
-            <figure className="preview">
-              <figcaption><File size={16} />Static preview</figcaption>
-              <div className="proof">
+            <figure className="preview lu-tray">
+              <figcaption className="cap"><Eye size={16} />Static preview</figcaption>
+              <div className="proof lu-card">
                 <p className="proof-title">{release.preview.title}</p>
                 <dl className="proof-rows">
                   {release.preview.rows.map(([label, value]) => (
@@ -54,10 +53,10 @@ export function ReleaseDetail({ release }: { release: Release }) {
           </section>
         </div>
 
-        <div className="detail-column">
+        <div className="detail-column review-panel lu-card">
           <section aria-labelledby="history-heading">
             <div className="section-heading">
-              <h2 id="history-heading">Review history</h2>
+              <h2 id="history-heading">Review history <span className="count">{history.length}</span></h2>
               {isLongHistory && (
                 <button type="button" className="jump" onClick={() => commentInput.current?.focus()}>
                   Jump to review

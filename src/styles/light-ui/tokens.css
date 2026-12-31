@@ -1,0 +1,173 @@
+/* light-ui tokens. Generated together with tokens.json: change both or neither.
+   m = measured on the Pinterest board (sizes normalised so body text = 14px).
+   c = completed: added to finish a scale or to pass contrast. */
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --font-sans: "Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* color.neutral */
+  --neutral-0: #FFFFFF; /* m */
+  --neutral-25: #FCFCFC; /* m */
+  --neutral-50: #FAFAFA; /* m */
+  --neutral-100: #F5F5F5; /* m */
+  --neutral-150: #F0F0F0; /* m */
+  --neutral-200: #EBEBEB; /* m */
+  --neutral-300: #E0E0E0; /* m */
+  --neutral-400: #C7C7C7; /* c */
+  --neutral-500: #999999; /* m */
+  --neutral-600: #6B6B6B; /* c */
+  --neutral-700: #4D4D4D; /* m */
+  --neutral-800: #2B2B2B; /* m */
+  --neutral-900: #141414; /* m */
+
+  /* color.accent */
+  --red-tint: #FEE8E6; /* m */
+  --red-solid: #E63F40; /* m */
+  --red-ink: #B3261E; /* c */
+  --orange-tint: #FEEEE4; /* m */
+  --orange-solid: #F87A20; /* m */
+  --orange-ink: #A34A08; /* c */
+  --yellow-tint: #FEF3DE; /* m */
+  --yellow-solid: #F6B61D; /* m */
+  --yellow-ink: #855800; /* c */
+  --green-tint: #E5FBEC; /* m */
+  --green-solid: #1CBF5C; /* m */
+  --green-ink: #0B6B33; /* c */
+  --sky-tint: #E3F3FD; /* m */
+  --sky-solid: #0AA4F8; /* m */
+  --sky-ink: #0A639A; /* c */
+  --blue-tint: #E9F0FE; /* m */
+  --blue-solid: #2A76F2; /* m */
+  --blue-ink: #1F56C8; /* c */
+  --violet-tint: #EEECFE; /* m */
+  --violet-solid: #825FF0; /* m */
+  --violet-ink: #5A3FC6; /* c */
+  --pink-tint: #FEECF4; /* m */
+  --pink-solid: #ED66B4; /* m */
+  --pink-ink: #A82A6E; /* c */
+
+  /* font.size */
+  --text-overline: 11px; /* m */
+  --text-meta: 12px; /* m */
+  --text-dense: 13px; /* m */
+  --text-body: 14px; /* m */
+  --text-title: 16px; /* m */
+  --text-heading: 18px; /* m */
+  --text-stat: 24px; /* m */
+  --text-display: 32px; /* m */
+  --text-hero: 44px; /* m */
+
+  /* font.leading */
+  --leading-overline: 16px; /* c */
+  --leading-meta: 16px; /* c */
+  --leading-dense: 18px; /* c */
+  --leading-body: 20px; /* c */
+  --leading-title: 22px; /* c */
+  --leading-heading: 24px; /* c */
+  --leading-stat: 28px; /* c */
+  --leading-display: 38px; /* c */
+  --leading-hero: 48px; /* c */
+
+  /* font.tracking */
+  --tracking-overline: 0.04em; /* c */
+  --tracking-body: -0.006em; /* c */
+  --tracking-title: -0.012em; /* c */
+  --tracking-display: -0.025em; /* c */
+
+  /* font.weight */
+  --weight-regular: 400; /* m */
+  --weight-medium: 500; /* m */
+  --weight-semibold: 600; /* m */
+
+  /* space */
+  --space-0-5: 2px; /* c */
+  --space-1: 4px; /* c */
+  --space-1-5: 6px; /* c */
+  --space-2: 8px; /* c */
+  --space-3: 12px; /* m */
+  --space-4: 16px; /* m */
+  --space-5: 20px; /* m */
+  --space-6: 24px; /* m */
+  --space-8: 32px; /* c */
+  --space-10: 40px; /* c */
+  --space-12: 48px; /* c */
+  --space-16: 64px; /* c */
+
+  /* radius */
+  --radius-xs: 4px; /* m */
+  --radius-sm: 6px; /* m */
+  --radius-md: 8px; /* m */
+  --radius-lg: 10px; /* m */
+  --radius-xl: 12px; /* m */
+  --radius-2xl: 16px; /* m */
+  --radius-3xl: 20px; /* m */
+  --radius-4xl: 24px; /* m */
+  --radius-full: 999px; /* m */
+
+  /* size.control */
+  --control-xs: 24px; /* m */
+  --control-sm: 28px; /* c */
+  --control-md: 32px; /* m */
+  --control-lg: 36px; /* m */
+  --control-xl: 40px; /* m */
+
+  /* size.icon */
+  --icon-size-sm: 14px; /* c */
+  --icon-size-md: 16px; /* c */
+  --icon-size-lg: 20px; /* c */
+  --icon-size-stroke: 1.5px; /* c */
+
+  /* border */
+  --border-ring: rgba(0,0,0,.06); /* m */
+  --border-divider: #F0F0F0; /* m */
+  --border-strong: #E0E0E0; /* m */
+  --border-width: 1px; /* m */
+
+  /* shadow */
+  --shadow-flat: 0 0 0 1px rgba(0,0,0,.06); /* m */
+  --shadow-control: 0 0 0 1px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06); /* m */
+  --shadow-raised: 0 0 0 1px rgba(0,0,0,.05), 0 1px 1px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.05), 0 8px 16px -4px rgba(0,0,0,.06), 0 16px 32px -8px rgba(0,0,0,.05); /* m */
+  --shadow-overlay: 0 0 0 1px rgba(0,0,0,.06), 0 2px 4px rgba(0,0,0,.06), 0 12px 24px -4px rgba(0,0,0,.08), 0 32px 48px -12px rgba(0,0,0,.08); /* c */
+  --shadow-solid: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.16); /* c */
+
+  /* motion */
+  --motion-fast: 120ms; /* c */
+  --motion-base: 180ms; /* c */
+  --motion-slow: 240ms; /* c */
+  --motion-ease: cubic-bezier(.2,.8,.2,1); /* c */
+
+  /* layer */
+  --layer-sticky: 10; /* c */
+  --layer-menu: 20; /* c */
+  --layer-dialog: 30; /* c */
+  --layer-tooltip: 40; /* c */
+
+  /* semantic colour: use these in components, not the ramps */
+  --canvas: var(--neutral-100);
+  --canvas-deep: var(--neutral-200);
+  --surface: var(--neutral-0);
+  --tray: var(--neutral-50);
+  --field: var(--neutral-50);
+  --hover: var(--neutral-100);
+  --selected: var(--neutral-150);
+  --track: var(--neutral-200);
+  --text: var(--neutral-900);
+  --text-secondary: var(--neutral-700);
+  --text-tertiary: var(--neutral-600);
+  --text-disabled: var(--neutral-500);
+  --icon: var(--neutral-600);
+  --icon-faint: var(--neutral-500);
+  --action-text: var(--neutral-0);
+
+  /* the main button. Blue by default. For a colourless product set --action: var(--action-dark) and --action-hover: var(--neutral-800) once */
+  --action-blue: #2469EB; /* c: 4.9:1 under white text; the measured blue is 4.2:1 */
+  --action-dark: var(--neutral-900);
+  --action: var(--action-blue);
+  --action-hover: #1F5BD0; /* c */
+  --focus: #2469EB;
+}
+
+.on-white { --canvas: var(--neutral-0); } /* 45 pins sit straight on white */

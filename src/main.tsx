@@ -62,7 +62,7 @@ function App() {
     <>
       <header className="masthead">
         <div className="frame">
-          <a className="brand" href="#/"><img width="24" height="24" src="./desk.svg" alt="" />Release Desk</a>
+          <a className="brand" href="#/"><img width="32" height="32" src="./desk.svg" alt="" />Release Desk</a>
           <Button variant="secondary" className="reset" onClick={resetDemo}><Reset size={16} />Reset demo data</Button>
         </div>
       </header>
@@ -85,7 +85,7 @@ function App() {
         )}
         {release && <ReleaseDetail key={release.id} release={release} />}
         {!isQueue && !release && (
-          <div className="unavailable">
+          <div className="unavailable lu-card">
             <h1 tabIndex={-1}>Release unavailable</h1>
             <p>No release matches this link.</p>
             <p><a href="#/">Back to releases</a></p>
