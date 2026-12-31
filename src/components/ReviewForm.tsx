@@ -97,9 +97,9 @@ export function ReviewForm({ inputRef, latestReview, onReview, nextPending, init
       {error && <p id="comment-error" className="field-error" role="alert">{error}</p>}
       <div className="review-buttons">
         <Button variant="secondary" className="button" type="submit" value="Changes requested">
-          <Comment size={20} />Request changes
+          <Comment size={16} />Request changes
         </Button>
-        <Button className="button" type="submit" value="Approved"><Check size={20} />Approve</Button>
+        <Button className="button" type="submit" value="Approved"><Check size={16} />Approve</Button>
       </div>
       <p ref={status} className="notice" role="status">
         {showNotice && (
