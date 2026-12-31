@@ -94,13 +94,13 @@ export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, 
       </div>
       <div className="sidebar-foot">
         <button type="button" className="lu-row reset" onClick={onReset}><Refresh size={16} />Reset demo data</button>
-        <button type="button" className="progress" title="Show releases pending review"
-          onClick={() => onFilter({ status: 'Pending review' })}>
+        <button type="button" className="progress" title={reviewed === reviewable ? 'Show all releases' : 'Show all pending releases'}
+          onClick={() => onFilter({ ...emptyFilters, status: reviewed === reviewable ? '' : 'Pending review' })}>
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
             <circle cx="8" cy="8" r="6" />
             <circle cx="8" cy="8" r="6" pathLength="100" strokeDasharray={`${(reviewed / reviewable) * 100} 100`} />
           </svg>
-          Review progress<span className="count">{reviewed} of {reviewable}</span>
+          {reviewed === reviewable ? 'All caught up' : 'Reviewed'}<span className="count">{reviewed} of {reviewable}</span>
         </button>
       </div>
     </aside>

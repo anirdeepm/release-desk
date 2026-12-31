@@ -1,10 +1,10 @@
-import { Check, Comment } from '@wonder-design/icons-react';
+import { ArrowRight, Check, CircleCheckFilled, Comment } from '@wonder-design/icons-react';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/base/buttons/button';
 import { Textarea } from '@/components/base/textarea/textarea';
-import type { Decision } from '../releases';
+import type { Decision, Release } from '../releases';
 
 const commentLimit = 1000;
 
@@ -17,7 +17,13 @@ function isDecision(value: string): value is Decision {
   return Object.hasOwn(notices, value);
 }
 
-interface ReviewFormProps {
+export interface ReviewNavigation {
+  nextPending?: Release;
+  initialComment: string;
+  onDraftChange: (text: string) => void;
+}
+
+interface ReviewFormProps extends ReviewNavigation {
   inputRef: RefObject<HTMLTextAreaElement | null>;
   /** Date of the newest saved review, which can change from another tab. */
   latestReview: string | undefined;
@@ -25,8 +31,8 @@ interface ReviewFormProps {
   onReview: (decision: Decision, text: string) => string;
 }
 
-export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps) {
-  const [comment, setComment] = useState('');
+export function ReviewForm({ inputRef, latestReview, onReview, nextPending, initialComment, onDraftChange }: ReviewFormProps) {
+  const [comment, setComment] = useState(initialComment);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState({ text: '', count: 0, review: '' });
   const status = useRef<HTMLParagraphElement>(null);
@@ -58,6 +64,7 @@ export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps
 
     const review = onReview(decision, text);
     setComment('');
+    onDraftChange('');
     setError('');
     // A new key lets the same decision announce again when it is repeated.
     setNotice(({ count }) => ({ text: notices[decision], count: count + 1, review }));
@@ -69,7 +76,7 @@ export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps
         ref={inputRef}
         fieldClassName="field"
         label="Review comment"
-        hint="Required for changes. Optional for approval."
+        hint="Required to request changes. Optional for approval."
         name="comment"
         rows={4}
         maxLength={commentLimit}
@@ -80,6 +87,7 @@ export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps
         aria-describedby={error ? 'comment-error' : undefined}
         onChange={(value) => {
           setComment(value);
+          onDraftChange(value);
           setNotice((current) => ({ ...current, text: '' }));
           if (value.trim()) setError('');
         }}
@@ -92,7 +100,18 @@ export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps
         <Button className="button" type="submit" value="Approved"><Check size={20} />Approve</Button>
       </div>
       <p ref={status} className="notice" role="status">
-        {showNotice && <span key={notice.count}>{notice.text}</span>}
+        {showNotice && (
+          <>
+            <span key={notice.count}><CircleCheckFilled size={20} />{notice.text}</span>
+            {nextPending ? (
+              <a href={'#/releases/' + nextPending.id}>
+                Next pending · {nextPending.title}<ArrowRight size={16} />
+              </a>
+            ) : (
+              <a href="#/">Back to queue<ArrowRight size={16} /></a>
+            )}
+          </>
+        )}
       </p>
     </form>
   );

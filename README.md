@@ -13,13 +13,15 @@ Try **Pending review → Scheduled report delivery**. Compare the send time with
 | The decision form appeared before feedback. “Save schedule” in the mockup resembled a live button. | History comes first. The static preview shows the exact values and quotes the proposed button label. |
 | A decision could remove the last matching release. The empty result gave no way to recover in one step. | Returning preserves the search and filter. **Clear filters** restores the queue and focuses search. |
 
+After saving a decision, **Next pending** opens the first pending release in the current filtered sort order. If none remain, the confirmation links back to the queue. Unsent comments stay separate by release until submission, reload or demo reset. On small screens, **Write review** jumps to the comment field.
+
 ## Layout
 
 The sidebar sits on a grey frame and the workspace is inset from it. Opened releases become tabs, up to four, so a reviewer can move between proposals without losing the queue. Collapsing the sidebar moves its filters into the toolbar. Short GSAP transitions mark view changes and sorting, and are skipped when reduced motion is set.
 
 ## Type and color
 
-One family, Timeless Sans, is used throughout, with tabular figures for dates and counts. Text is a cool charcoal rather than black.
+One family, Timeless Sans, is used throughout, with tabular figures for dates and counts. Cool charcoal text and gray selected tabs keep the focus on the work. A cobalt tint marks the pending column, and a solid blue face distinguishes Approve from secondary actions.
 
 ## Run locally
 

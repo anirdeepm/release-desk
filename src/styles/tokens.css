@@ -51,26 +51,25 @@
   --action: var(--brand);
   --action-hover: var(--brand-ink);
 
-  --control-face: linear-gradient(to bottom, #fff, #f6f7fa);
-  --control-face-hover: linear-gradient(to bottom, #fff, #eff2fa);
-  --control-stroke: rgb(23 36 68 / 16%);
+  /* Short, inset edges keep small controls crisp on both white and gray. */
+  --control-face: linear-gradient(#ebebed, #dedee1);
+  --control-face-hover: linear-gradient(#e5e6e9, #d7d8dc);
   --control-depth:
-    inset 0 1px 0 #fff,
-    inset 0 -1px 0 rgb(23 36 68 / 5%),
-    0 0 0 1px var(--control-stroke),
-    0 1px 2px rgb(23 36 68 / 10%),
-    0 3px 5px -3px rgb(23 36 68 / 12%);
-  --control-pressed: inset 0 1px 3px rgb(23 36 68 / 13%), 0 0 0 1px var(--control-stroke);
-  --brand-face: linear-gradient(to bottom, #3866eb, #284cd4);
-  --brand-face-hover: linear-gradient(to bottom, var(--brand), var(--brand-ink));
+    inset 0 0 0 1px rgb(25 28 39 / 7%),
+    inset 0 1px 2px rgb(25 28 39 / 4%),
+    inset 0 -1px 1px rgb(25 28 39 / 6%),
+    0 1px 1px rgb(25 28 39 / 5%);
+  --quiet-face: linear-gradient(#f7f7f9, #ededf0);
+  --quiet-depth: inset 0 0 0 1px rgb(25 28 39 / 8%), inset 0 -1px 1px rgb(25 28 39 / 5%);
+  --control-pressed: inset 0 1px 4px rgb(23 36 68 / 17%), inset 0 0 0 1px rgb(23 36 68 / 10%);
+  --brand-face: linear-gradient(#3269ef, #3052db);
+  --brand-face-hover: linear-gradient(#2c60e6, #2848cc);
   --brand-depth:
-    inset 0 1px 0 rgb(255 255 255 / 28%),
-    inset 0 -1px 0 rgb(8 22 107 / 22%),
-    0 0 0 1px var(--brand-ink),
-    0 2px 3px rgb(18 47 159 / 20%),
-    0 4px 8px -4px rgb(18 47 159 / 25%);
-  --brand-pressed: inset 0 2px 4px rgb(8 22 107 / 32%), 0 0 0 1px var(--brand-ink);
-  --well-shadow: inset 0 1px 2px rgb(23 36 68 / 8%), inset 0 0 0 1px rgb(23 36 68 / 9%);
+    inset 0 0 0 1px rgb(10 34 126 / 25%),
+    inset 0 1px 2px rgb(14 35 119 / 16%),
+    inset 0 -2px 2px rgb(12 32 116 / 13%),
+    0 1px 2px rgb(18 47 159 / 14%);
+  --brand-pressed: inset 0 2px 4px rgb(8 22 107 / 32%), inset 0 0 0 1px var(--brand-ink);
   --tint-ring: inset 0 0 0 1px color-mix(in srgb, currentColor 11%, transparent);
   --card-depth: 0 0 0 1px rgb(22 38 69 / 9%), 0 2px 3px -1px rgb(22 38 69 / 7%);
   --card-hover: 0 0 0 1px var(--brand-edge), 0 2px 4px rgb(23 36 68 / 6%), 0 8px 18px -6px rgb(23 36 68 / 14%);

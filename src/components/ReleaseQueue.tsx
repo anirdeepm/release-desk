@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { RefObject } from 'react';
-import { Adjust, ArrowUp, ChevronDown, ChevronRight, Clipboard, Search } from '@wonder-design/icons-react';
+import { Adjust, ArrowUp, ChevronDown, ChevronRight, CircleCheckFilled, Search } from '@wonder-design/icons-react';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
 import { useSortTransition } from '../motion';
@@ -38,14 +38,10 @@ function compare(a: Release, b: Release, sort: Sort) {
   return a.reviewDate.localeCompare(b.reviewDate);
 }
 
-export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
-  const [showOptions, setShowOptions] = useState(false);
-  const { queue, capturePositions } = useSortTransition(sort, view, filters);
+export function filterQueue(items: QueueItem[], filters: Filters, sort: Sort) {
   const { status, owner, area, priority } = filters;
-  const optionCount = Number(Boolean(owner)) + Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
   const query = filters.search.trim().toLowerCase();
-  const narrowed = Boolean(owner || area || query || priority);
-  const visible = items.filter(item => {
+  return items.filter(item => {
     const release = item.release;
     if (status && item.status !== status) return false;
     if (owner && release.owner !== owner) return false;
@@ -54,11 +50,22 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
     const text = [release.title, release.id, release.owner, release.area, release.description];
     return text.join(' ').toLowerCase().includes(query);
   }).sort((a, b) => compare(a.release, b.release, sort));
+}
+
+export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
+  const [showOptions, setShowOptions] = useState(false);
+  const { queue, capturePositions } = useSortTransition(sort, view, filters);
+  const { status, owner, area, priority } = filters;
+  const optionCount = Number(Boolean(owner)) + Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
+  const query = filters.search.trim().toLowerCase();
+  const narrowed = Boolean(owner || area || query || priority);
+  const visible = filterQueue(items, filters, sort);
+  const caughtUp = status === 'Pending review' && counts.get(status) === 0 && !narrowed;
 
   return (
     <section ref={queue} className="queue" aria-labelledby="queue-title">
       <div className="queue-heading">
-        <h1 id="queue-title" tabIndex={-1}><Clipboard size={24} />Releases</h1>
+        <h1 id="queue-title" tabIndex={-1}>Review queue</h1>
         <p className="result-count" role="status">
           <span className="sr-only">Showing </span>
           {narrowed || status ? visible.length + ' of ' + items.length : items.length}
@@ -71,7 +78,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           type="search"
           leadingAddon={<Search size={20} />}
           aria-label="Search releases"
-          placeholder="Search releases"
+          placeholder="Search by title, ID, owner…"
           value={filters.search}
           onChange={search => onFilter({ search })}
         />
@@ -133,10 +140,10 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
 
       {!visible.length ? (
         <div className="empty">
-          <div className="empty-mark" aria-hidden="true"><Search size={24} /></div>
-          <h2>No matching releases</h2>
-          <p>{query ? 'No releases match “' + filters.search.trim() + '”.' : 'No releases match these filters.'}</p>
-          <Button variant="secondary" className="button" onClick={onClear}>Clear filters</Button>
+          <div className="empty-mark" aria-hidden="true">{caughtUp ? <CircleCheckFilled size={24} /> : <Search size={24} />}</div>
+          <h2>{caughtUp ? 'All caught up' : 'No matching releases'}</h2>
+          <p>{caughtUp ? 'No releases are waiting for review.' : query ? 'No releases match “' + filters.search.trim() + '”.' : 'No releases match these filters.'}</p>
+          <Button variant="secondary" className="button" onClick={onClear}>{caughtUp ? 'Show all releases' : 'Clear filters'}</Button>
         </div>
       ) : view === 'Board' ? (
         <ReleaseBoard items={visible} status={status} narrowed={narrowed} onFilter={onFilter} />
@@ -163,7 +170,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
   return (
     <div className="board">
       {columns.map(({ value, entries }) => (
-        <section className="lane" key={value} aria-label={value}>
+        <section className="lane" data-pending={value === 'Pending review' && entries.length > 0} key={value} aria-label={value}>
           <h2>
             <button type="button" aria-pressed={status === value} data-status={value}
               onClick={() => onFilter({ status: status === value ? '' : value })}>
@@ -195,7 +202,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
                 </li>
               ))}
             </ul>
-          ) : <p className="no-cards">No releases</p>}
+          ) : <p className="no-cards">{value === 'Pending review' ? 'All caught up' : 'No releases'}</p>}
         </section>
       ))}
     </div>

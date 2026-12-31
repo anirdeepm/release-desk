@@ -5,7 +5,7 @@ import { emptyFilters, WorkspaceSidebar } from './components/WorkspaceSidebar';
 import type { Filters } from './components/WorkspaceSidebar';
 import { TabStrip } from './components/TabStrip';
 import { ReleaseDetail } from './components/ReleaseDetail';
-import { ReleaseQueue } from './components/ReleaseQueue';
+import { filterQueue, ReleaseQueue } from './components/ReleaseQueue';
 import type { View, Sort } from './components/ReleaseQueue';
 import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
@@ -40,6 +40,8 @@ function App() {
     compactLayout.addEventListener('change', onResize);
     return () => compactLayout.removeEventListener('change', onResize);
   }, []);
+  // Unsent comments stay in this window only, even when switching release tabs.
+  const drafts = useRef(new Map<string, string>());
   const searchRef = useRef<HTMLInputElement>(null);
   const [resetNotice, setResetNotice] = useState('');
   const main = useRef<HTMLElement>(null);
@@ -56,6 +58,9 @@ function App() {
   const counts = new Map(statuses.map(status =>
     [status, items.filter(item => item.status === status).length] as const
   ));
+
+  const nextPending = release && filterQueue(items, filters, sort)
+    .find(item => item.status === 'Pending review' && item.release.id !== release.id)?.release;
 
   function updateFilters(patch: Partial<Filters>) {
     setFilters(current => ({ ...current, ...patch }));
@@ -79,7 +84,8 @@ function App() {
   }, [route, release, isQueue]);
 
   function resetDemo() {
-    if (!window.confirm('Reset all demo review decisions and added comments?')) return;
+    if (!window.confirm('Reset all demo decisions, comments and unsent drafts?')) return;
+    drafts.current.clear();
     resetReviews();
     setFilters(emptyFilters);
     setSort('Review date');
@@ -155,7 +161,18 @@ function App() {
               onSort={setSort}
             />
           )}
-          {release && <ReleaseDetail key={release.id} release={release} />}
+          {release && (
+            <ReleaseDetail
+              key={release.id}
+              release={release}
+              nextPending={nextPending}
+              initialComment={drafts.current.get(release.id) ?? ''}
+              onDraftChange={text => {
+                if (text) drafts.current.set(release.id, text);
+                else drafts.current.delete(release.id);
+              }}
+            />
+          )}
           {!isQueue && !release && (
             <div className="unavailable lu-card">
               <h1 tabIndex={-1}>Release unavailable</h1>

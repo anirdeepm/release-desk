@@ -3,9 +3,9 @@ import { useRef } from 'react';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
 import { Avatar, DateLabel, StatusLabel } from './Labels';
-import { ReviewForm } from './ReviewForm';
+import { ReviewForm, type ReviewNavigation } from './ReviewForm';
 
-export function ReleaseDetail({ release }: { release: Release }) {
+export function ReleaseDetail({ release, ...navigation }: { release: Release } & ReviewNavigation) {
   const reviews = useReviews();
   const commentInput = useRef<HTMLTextAreaElement>(null);
   const history = [...release.comments, ...(reviews[release.id] ?? [])];
@@ -15,7 +15,12 @@ export function ReleaseDetail({ release }: { release: Release }) {
 
   return (
     <article className="detail">
-      <a className="back-link" href="#/"><ArrowLeft size={20} />Back to releases</a>
+      <div className="detail-nav">
+        <a className="back-link" href="#/"><ArrowLeft size={20} />Back to releases</a>
+        <button className="jump mobile-review" type="button" onClick={() => commentInput.current?.focus()}>
+          Write review
+        </button>
+      </div>
       <div className="detail-grid">
         <div className="detail-column lu-card">
           <header className="detail-heading">
@@ -87,6 +92,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
           <section aria-labelledby="review-heading">
             <h2 id="review-heading">Your review</h2>
             <ReviewForm
+              {...navigation}
               inputRef={commentInput}
               latestReview={reviews[release.id]?.at(-1)?.date}
               onReview={(decision, text) => recordReview(release.id, decision, text)}
