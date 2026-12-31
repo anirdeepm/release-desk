@@ -199,6 +199,9 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .priority-meter i { width: 3px; height: var(--space-1); border-radius: var(--radius-xs); background: currentColor; }
 .priority-meter i:nth-child(2) { height: var(--space-2); }
 .priority-meter i:last-child { height: var(--space-3); }
+[data-priority='High'] .priority-meter { color: var(--priority-high); }
+[data-priority='Medium'] .priority-meter { color: var(--priority-medium); }
+[data-priority='Low'] .priority-meter { color: var(--priority-low); }
 [data-priority='Low'] i:not(:first-child), [data-priority='Medium'] i:last-child { background: var(--neutral-300); }
 .priority-suffix, .release-date-label {
   position: absolute;

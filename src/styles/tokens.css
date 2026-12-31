@@ -72,6 +72,10 @@
     inset 0 -2px 2px rgb(4 48 104 / 14%),
     0 1px 2px rgb(4 48 104 / 16%);
   --brand-pressed: inset 0 2px 4px rgb(3 38 84 / 34%), inset 0 0 0 1px var(--brand-ink);
+  /* Priority bars. Each clears 3:1 on white, and the label always names the level. */
+  --priority-high: #d92d20;
+  --priority-medium: #c77700;
+  --priority-low: #1f9254;
   --tint-ring: inset 0 0 0 1px color-mix(in srgb, currentColor 11%, transparent);
   --card-depth: 0 0 0 1px rgb(25 28 39 / 9%), 0 2px 3px -1px rgb(25 28 39 / 7%);
   --card-hover: 0 0 0 1px rgb(25 28 39 / 16%), 0 2px 4px rgb(25 28 39 / 6%), 0 8px 18px -6px rgb(25 28 39 / 14%);
