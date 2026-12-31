@@ -2,6 +2,8 @@
 
 A reviewer should be able to find a release, check the proposal against earlier feedback and see what their decision changed.
 
+**[Open the live app](https://anirdeepm.github.io/release-desk/)** or go straight to [RD-101](https://anirdeepm.github.io/release-desk/#/releases/RD-101). No sign-in is needed.
+
 Try **Pending review → Scheduled report delivery**. Compare the send time with Ellis’s question about time zones, then request a clarification. Back in the queue, the pending count falls from three to two. **Reset demo data** restores the original nine releases after confirmation.
 
 ## Design decisions
@@ -13,7 +15,7 @@ Try **Pending review → Scheduled report delivery**. Compare the send time with
 | The decision form appeared before feedback. “Save schedule” in the mockup resembled a live button. | History comes first. The static preview shows the exact values and quotes the proposed button label. |
 | A decision could remove the last matching release. The empty result gave no way to recover in one step. | Returning preserves the search and filter. **Clear filters** restores the queue and focuses search. |
 
-After saving a decision, **Next pending** opens the first pending release in the current filtered sort order. If none remain, the confirmation links back to the queue. Unsent comments stay separate by release until submission, reload or demo reset. On small screens, **Write review** jumps to the comment field.
+After saving a decision, **Next pending** opens the first pending release in the current filtered sort order. If none remain, the confirmation links back to the queue. Going back returns to the release just viewed, even if the decision moved it to another column. Unsent comments stay separate by release until submission, reload or demo reset. On small screens, **Write review** jumps to the comment field.
 
 ## Layout
 
@@ -52,6 +54,6 @@ These were emulated viewports. The local WebKit mouse driver reported off-page c
 - [BoardUI Free](https://www.boardui.com/license) Button, Input and Textarea with Tailwind v4, [Wonder Icons](https://wonder.design/icons) and [Timeless Sans](https://timeless.co/type). See [third-party notices](THIRD_PARTY_NOTICES.md) and the [font license](public/timeless-license.txt).
 - The supplied Light UI skill informed the neutral canvas, inset filters, tinted status labels and static preview. The stacked sheets and check mark are an original Release Desk symbol. No reference images ship with the app.
 - A supplied Lightfield screenshot curated by Mobbin informed the column layout, and a supplied agent-workspace screenshot informed the framed shell, tab strip and sidebar.
-- Claude Code built that shell and its tests.
+- Claude Code (Opus 5.6) also built the framed shell, tabs, sidebar and motion, added the typeface and owner faces, made the later color, spacing and alignment refinements, tested them and published the app.
 - Owner faces come from the [Tapback Memoji API](https://github.com/Wimell/Tapback-Memojis). [GSAP](https://gsap.com) drives the transitions.
 - Visual references included [Mercury](https://mercury.com) for aligned data, [Amie](https://amie.so) for compact controls and [Programa](https://programa.design) for spacing.
