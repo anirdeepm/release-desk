@@ -428,9 +428,11 @@ time, .count, .result-count { font-variant-numeric: tabular-nums; }
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
 .nav-caption {
-  padding: var(--space-4) var(--space-2) var(--space-1);
-  font-size: var(--text-meta);
-  color: var(--text-secondary);
+  padding: var(--space-5) var(--space-2) var(--space-1-5);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
 }
 .workspace-sidebar .lu-row {
   --wonder-icon-accent: currentColor;
