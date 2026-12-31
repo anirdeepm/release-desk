@@ -1,4 +1,5 @@
 import { Bell, Card, Clipboard, File, Grid, Mail, Members, Refresh, Search } from '@wonder-design/icons-react';
+import { useCountMotion } from '../motion';
 import { releases, statuses } from '../releases';
 import type { Release, Status } from '../releases';
 import { Avatar, StatusDot } from './Labels';
@@ -38,6 +39,10 @@ interface SidebarProps {
   onReset: () => void;
 }
 
+function Count({ value, of }: { value: number; of?: number }) {
+  return <span className="count"><span ref={useCountMotion(value)}>{value}</span>{of !== undefined && ` of ${of}`}</span>;
+}
+
 export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, onSearch, onReset }: SidebarProps) {
   // Drafts are not up for review yet, so they sit outside the progress total.
   const reviewed = counts.get('Approved')! + counts.get('Changes requested')!;
@@ -59,7 +64,7 @@ export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, 
           {statuses.map(status => (
             <button key={status} type="button" className="lu-row" data-status={status}
               aria-pressed={filters.status === status} onClick={() => onFilter({ status })}>
-              <StatusDot status={status} />{status}<span className="count">{counts.get(status)}</span>
+              <StatusDot status={status} />{status}<Count value={counts.get(status)!} />
             </button>
           ))}
         </div>
@@ -100,7 +105,7 @@ export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, 
             <circle cx="8" cy="8" r="6" />
             <circle cx="8" cy="8" r="6" pathLength="100" strokeDasharray={`${(reviewed / reviewable) * 100} 100`} />
           </svg>
-          {reviewed === reviewable ? 'All caught up' : 'Reviewed'}<span className="count">{reviewed} of {reviewable}</span>
+          {reviewed === reviewable ? 'All caught up' : 'Reviewed'}<Count value={reviewed} of={reviewable} />
         </button>
       </div>
     </aside>

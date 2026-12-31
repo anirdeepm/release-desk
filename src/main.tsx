@@ -9,7 +9,7 @@ import { filterQueue, ReleaseQueue } from './components/ReleaseQueue';
 import type { View, Sort } from './components/ReleaseQueue';
 import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
-import { useViewTransition } from './motion';
+import { markReviewed, useViewTransition } from './motion';
 import { useVisited } from './visited';
 import './styles.css';
 
@@ -87,6 +87,7 @@ function App() {
     if (!window.confirm('Reset all demo decisions, comments and unsent drafts?')) return;
     drafts.current.clear();
     resetReviews();
+    markReviewed('');
     setFilters(emptyFilters);
     setSort('Review date');
     setResetNotice('Demo data reset.');

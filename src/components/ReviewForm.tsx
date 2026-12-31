@@ -4,6 +4,7 @@ import type { FormEvent, RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/base/buttons/button';
 import { Textarea } from '@/components/base/textarea/textarea';
+import { useDecisionMotion } from '../motion';
 import type { Decision, Release } from '../releases';
 
 const commentLimit = 1000;
@@ -43,6 +44,7 @@ export function ReviewForm({ inputRef, latestReview, onReview, nextPending, init
   useLayoutEffect(() => {
     if (notice.count > 0) status.current?.scrollIntoView({ block: 'nearest' });
   }, [notice.count]);
+  useDecisionMotion(status, notice.count);
 
   function submitReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -1,5 +1,6 @@
 import { ArrowLeft, Eye } from '@wonder-design/icons-react';
 import { useRef } from 'react';
+import { markReviewed } from '../motion';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
 import { Avatar, DateLabel, PriorityLabel, StatusLabel } from './Labels';
@@ -95,7 +96,10 @@ export function ReleaseDetail({ release, ...navigation }: { release: Release } &
               {...navigation}
               inputRef={commentInput}
               latestReview={reviews[release.id]?.at(-1)?.date}
-              onReview={(decision, text) => recordReview(release.id, decision, text)}
+              onReview={(decision, text) => {
+                markReviewed(release.id);
+                return recordReview(release.id, decision, text);
+              }}
             />
           </section>
         </div>

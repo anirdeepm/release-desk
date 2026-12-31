@@ -3,7 +3,7 @@ import type { RefObject } from 'react';
 import { Adjust, ArrowUp, ChevronDown, ChevronRight, CircleCheckFilled, Search } from '@wonder-design/icons-react';
 import { Button } from '@/components/base/buttons/button';
 import { Input } from '@/components/base/input/input';
-import { useSortTransition } from '../motion';
+import { useQueueMotion } from '../motion';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
 import { Avatar, DateLabel, PriorityLabel, StatusDot, StatusLabel } from './Labels';
@@ -54,12 +54,12 @@ export function filterQueue(items: QueueItem[], filters: Filters, sort: Sort) {
 
 export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
   const [showOptions, setShowOptions] = useState(false);
-  const { queue, capturePositions } = useSortTransition(sort, view, filters);
   const { status, owner, area, priority } = filters;
   const optionCount = Number(Boolean(owner)) + Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
   const query = filters.search.trim().toLowerCase();
   const narrowed = Boolean(owner || area || query || priority);
   const visible = filterQueue(items, filters, sort);
+  const queue = useQueueMotion(visible.map(item => item.release.id + item.status).join(), view, query);
   const caughtUp = status === 'Pending review' && counts.get(status) === 0 && !narrowed;
 
   return (
@@ -122,10 +122,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           </label>
           <label className="picker sort-picker">
             <ArrowUp size={20} />
-            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => {
-              capturePositions();
-              onSort(e.target.value as Sort);
-            }}>
+            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
               <option>Review date</option>
               <option>Priority</option>
               <option>Title</option>
@@ -182,7 +179,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
           {entries.length ? (
             <ul className="cards">
               {entries.map(({ release }) => (
-                <li className="release-card" key={release.id}>
+                <li className="release-card" key={release.id} data-key={release.id} data-status={value}>
                   <div className="card-line">
                     <span className="release-id">{release.id}</span>
                     <PriorityLabel priority={release.priority} />
@@ -221,7 +218,7 @@ function ReleaseList({ items }: { items: QueueItem[] }) {
       </div>
       <ul className="release-list" aria-label="Releases">
         {items.map(({ release, status }) => (
-          <li className="release-row" key={release.id}>
+          <li className="release-row" key={release.id} data-key={release.id} data-status={status}>
             <div className="release-title">
               <a href={`#/releases/${release.id}`}>{release.title}</a>{' '}
               <span className="release-id">{release.id}</span>
@@ -229,12 +226,14 @@ function ReleaseList({ items }: { items: QueueItem[] }) {
             <div className="release-status"><StatusLabel status={status} /></div>
             <div className="release-priority"><PriorityLabel priority={release.priority} /></div>
             <p className="release-description">{release.description}</p>
-            <div className="release-owner">
-              <Avatar name={release.owner} />
-              <span className="sr-only">Owner: </span>{release.owner}
-            </div>
-            <div className="release-area">
-              <span className="sr-only">Area: </span>{release.area}
+            <div className="release-person">
+              <div className="release-owner">
+                <Avatar name={release.owner} />
+                <span className="sr-only">Owner: </span>{release.owner}
+              </div>
+              <div className="release-area">
+                <span className="sr-only">Area: </span>{release.area}
+              </div>
             </div>
             <div className="release-date">
               <span className="release-date-label">Review </span><DateLabel date={release.reviewDate} />

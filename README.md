@@ -17,7 +17,7 @@ After saving a decision, **Next pending** opens the first pending release in the
 
 ## Layout
 
-The sidebar sits on a grey frame and the workspace is inset from it. Opened releases become tabs, up to four, so a reviewer can move between proposals without losing the queue. Collapsing the sidebar moves its filters into the toolbar. Short GSAP transitions mark view changes and sorting, and are skipped when reduced motion is set.
+The sidebar sits on a grey frame and the workspace is inset from it. Opened releases become tabs, up to four, so a reviewer can move between proposals without losing the queue. Collapsing the sidebar moves its filters into the toolbar. GSAP motion explains changes: releases glide when filtered or sorted, a reviewed release is outlined in its new column, counts roll, and tabs and the view switch slide. Search stays immediate, and all of it is skipped when reduced motion is set.
 
 ## Type and color
 
