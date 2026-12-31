@@ -55,7 +55,9 @@
   --tint-ring: inset 0 0 0 1px color-mix(in srgb, currentColor 11%, transparent);
   --card-depth: 0 0 0 1px rgb(22 38 69 / 9%), 0 2px 3px -1px rgb(22 38 69 / 7%);
   --card-hover: 0 0 0 1px var(--brand-edge), 0 2px 4px rgb(23 36 68 / 6%), 0 8px 18px -6px rgb(23 36 68 / 14%);
-  --workspace-ground: #f8f9fc;
-  --sidebar-ground: #f2f4f9;
-  --workspace-line: #e2e5ee;
+  --frame-ground: #f0f1f5;
+  --workspace-line: #e6e8ef;
+  --lane-ground: #f6f7fa;
+  --panel-depth: 0 0 0 1px rgb(23 36 68 / 9%), 0 1px 3px rgb(23 36 68 / 6%);
+  --avatar-ring: 0 0 0 1px rgb(0 0 0 / 7%), 0 1px 2px rgb(0 0 0 / 12%);
 }

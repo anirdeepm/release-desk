@@ -72,3 +72,7 @@ SOFTWARE.
 ## GSAP
 
 `gsap` 3.15.1, installed from npm, is used for the short view and sort transitions. It is not MIT licensed: it ships under GreenSock's [Standard "no charge" license](https://gsap.com/standard-license).
+
+## Owner avatars
+
+Owner faces are requested at runtime from the [Tapback Memoji API](https://github.com/Wimell/Tapback-Memojis). The service's code is MIT licensed, but the images are Apple Memoji renders, which that license cannot cover. No image files are included in this repository's source. Initials are shown if the service is unavailable.

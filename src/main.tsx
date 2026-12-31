@@ -1,13 +1,16 @@
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { emptyFilters, WorkspaceSidebar } from './components/WorkspaceSidebar';
 import type { Filters } from './components/WorkspaceSidebar';
+import { TabStrip } from './components/TabStrip';
 import { ReleaseDetail } from './components/ReleaseDetail';
 import { ReleaseQueue } from './components/ReleaseQueue';
 import type { View, Sort } from './components/ReleaseQueue';
 import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
 import { useViewTransition } from './motion';
+import { useVisited } from './visited';
 import './styles.css';
 
 function useRoute() {
@@ -40,11 +43,14 @@ function App() {
   const searchRef = useRef<HTMLInputElement>(null);
   const [resetNotice, setResetNotice] = useState('');
   const main = useRef<HTMLElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const searchRequested = useRef(false);
   const resetRedirect = useRef(false);
 
   const release = releases.find(({ id }) => route === `#/releases/${id}`);
   const isQueue = route === '' || route === '#/';
   useViewTransition(main, isQueue ? view : route);
+  const { tabs, recent, closeTab } = useVisited(release?.id);
   const items = releases.map((item) => ({ release: item, status: currentStatus(item, reviews) }));
 
   const counts = new Map(statuses.map(status =>
@@ -61,7 +67,10 @@ function App() {
     if (release) document.title = `${release.title} | Release Desk`;
     else document.title = isQueue ? 'Release Desk' : 'Release unavailable | Release Desk';
     window.scrollTo(0, 0);
-    if (route && document.activeElement !== searchRef.current) main.current?.querySelector('h1')?.focus({ preventScroll: true });
+    scroller.current?.scrollTo(0, 0);
+    if (searchRequested.current && isQueue) searchRef.current?.focus();
+    else if (route && document.activeElement !== searchRef.current) main.current?.querySelector('h1')?.focus({ preventScroll: true });
+    searchRequested.current = false;
 
     // A reset can send the reviewer back to the queue. Keep its notice through
     // that one navigation and drop it on any other.
@@ -81,43 +90,80 @@ function App() {
     }
   }
 
+  function openSearch() {
+    if (isQueue) return searchRef.current?.focus();
+    searchRequested.current = true;
+    window.location.hash = '#/';
+  }
+
+  function close(id: string) {
+    const index = tabs.indexOf(id);
+    const neighbor = tabs[index + 1] ?? tabs[index - 1];
+    flushSync(() => closeTab(id));
+    const target = neighbor ? `#/releases/${neighbor}` : '#/';
+    if (id === release?.id) window.location.hash = target;
+    else main.current?.querySelector<HTMLAnchorElement>(`.tab a[href="${target}"]`)?.focus();
+  }
+
+  const framed = !narrow && !collapsed;
+
   return (
-    <div className="workspace" data-compact={collapsed || narrow} data-queue={isQueue}>
-      <WorkspaceSidebar
-        filters={filters}
-        counts={counts}
-        onFilter={updateFilters}
-        onReset={resetDemo}
-        searchRef={searchRef}
-        collapsed={collapsed}
-        onToggle={() => setCollapsed(!collapsed)}
-      />
+    <div className="workspace" data-framed={framed}>
+      <button type="button" className="skip-link" onClick={() => main.current?.querySelector('h1')?.focus()}>
+        Skip to content
+      </button>
+      {framed && (
+        <WorkspaceSidebar
+          filters={filters}
+          counts={counts}
+          recent={recent}
+          activeId={release?.id}
+          onFilter={updateFilters}
+          onSearch={openSearch}
+          onReset={resetDemo}
+        />
+      )}
       <main ref={main} className="workspace-main">
-        <p className="notice reset-notice" role="status">{resetNotice}</p>
-        {isQueue && (
-          <ReleaseQueue
-            items={items}
-            counts={counts}
-            filters={filters}
-            onFilter={updateFilters}
-            onClear={() => {
-              updateFilters(emptyFilters);
-              searchRef.current?.focus();
-            }}
-            view={view}
-            onView={setView}
-            sort={sort}
-            onSort={setSort}
-          />
-        )}
-        {release && <ReleaseDetail key={release.id} release={release} />}
-        {!isQueue && !release && (
-          <div className="unavailable lu-card">
-            <h1 tabIndex={-1}>Release unavailable</h1>
-            <p>No release matches this link.</p>
-            <p><a href="#/">Back to releases</a></p>
-          </div>
-        )}
+        <TabStrip
+          tabs={tabs}
+          activeId={release?.id}
+          isQueue={isQueue}
+          statusOf={id => items.find(item => item.release.id === id)!.status}
+          onClose={close}
+          view={view}
+          onView={setView}
+          narrow={narrow}
+          collapsed={collapsed}
+          onToggle={() => setCollapsed(!collapsed)}
+          onReset={resetDemo}
+        />
+        <div ref={scroller} className="panel-body">
+          <p className="notice reset-notice" role="status">{resetNotice}</p>
+          {isQueue && (
+            <ReleaseQueue
+              items={items}
+              counts={counts}
+              filters={filters}
+              onFilter={updateFilters}
+              onClear={() => {
+                updateFilters(emptyFilters);
+                searchRef.current?.focus();
+              }}
+              view={view}
+              searchRef={searchRef}
+              sort={sort}
+              onSort={setSort}
+            />
+          )}
+          {release && <ReleaseDetail key={release.id} release={release} />}
+          {!isQueue && !release && (
+            <div className="unavailable lu-card">
+              <h1 tabIndex={-1}>Release unavailable</h1>
+              <p>No release matches this link.</p>
+              <p><a href="#/">Back to releases</a></p>
+            </div>
+          )}
+        </div>
       </main>
     </div>
   );

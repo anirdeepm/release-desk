@@ -1,12 +1,10 @@
-import { Bell, Card, Clipboard, File, Grid, Mail, Members, Refresh, Search, Sidebar, SidebarRight } from '@wonder-design/icons-react';
-import type { RefObject } from 'react';
-import { Button } from '@/components/base/buttons/button';
-import { Input } from '@/components/base/input/input';
+import { Bell, Card, Clipboard, File, Grid, Mail, Members, Refresh, Search } from '@wonder-design/icons-react';
 import { releases, statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { StatusIcon } from './Labels';
+import { Avatar, StatusIcon } from './Labels';
 
 export const areas = [...new Set(releases.map(item => item.area))].sort();
+export const owners = [...new Set(releases.map(item => item.owner))].sort();
 const areaIcons: Record<string, typeof File> = {
   Billing: Card,
   Inbox: Mail,
@@ -23,54 +21,54 @@ export function AreaIcon({ area, size = 16 }: { area: string; size?: 16 | 20 }) 
 export interface Filters {
   search: string;
   status: Status | '';
+  owner: string;
   area: string;
   priority: Release['priority'] | '';
 }
 
-export const emptyFilters: Filters = { search: '', status: '', area: '', priority: '' };
+export const emptyFilters: Filters = { search: '', status: '', owner: '', area: '', priority: '' };
 
 interface SidebarProps {
   filters: Filters;
   counts: Map<Status, number>;
+  recent: string[];
+  activeId: string | undefined;
   onFilter: (patch: Partial<Filters>) => void;
+  onSearch: () => void;
   onReset: () => void;
-  searchRef: RefObject<HTMLInputElement | null>;
-  collapsed: boolean;
-  onToggle: () => void;
 }
 
-export function WorkspaceSidebar({ filters, counts, onFilter, onReset, searchRef, collapsed, onToggle }: SidebarProps) {
-  const toggleLabel = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+export function WorkspaceSidebar({ filters, counts, recent, activeId, onFilter, onSearch, onReset }: SidebarProps) {
+  // Drafts are not up for review yet, so they sit outside the progress total.
+  const reviewed = counts.get('Approved')! + counts.get('Changes requested')!;
+  const reviewable = releases.length - counts.get('Draft')!;
+
   return (
     <aside className="workspace-sidebar" aria-label="Release navigation">
       <div className="brand-row">
-        <a className="brand" href="#/"><img width="28" height="28" src="./desk.svg" alt="" />Release Desk</a>
-        <button className="sidebar-toggle" type="button" aria-label={toggleLabel} title={toggleLabel}
-          aria-expanded={!collapsed} aria-controls="sidebar-filters" onClick={onToggle}>
-          {collapsed ? <SidebarRight size={20} /> : <Sidebar size={20} />}
+        <a className="brand" href="#/"><img width="24" height="24" src="./desk.svg" alt="" />Release Desk</a>
+        <button className="icon-button" type="button" aria-label="Search releases" title="Search releases" onClick={onSearch}>
+          <Search size={20} />
         </button>
       </div>
-      <Input
-        ref={searchRef}
-        className="search"
-        fieldClassName="field"
-        type="search"
-        leadingAddon={<Search size={20} />}
-        aria-label="Search releases"
-        placeholder="Search releases"
-        value={filters.search}
-        onChange={search => onFilter({ search })}
-      />
-      <div className="sidebar-filters" id="sidebar-filters">
+      <div className="sidebar-filters">
         <div className="status-filters" role="group" aria-label="Filter by status">
-          <p className="nav-caption">Releases</p>
           <button type="button" className="lu-row" aria-pressed={!filters.status} onClick={() => onFilter({ status: '' })}>
-            <Clipboard size={20} />All releases<span className="count">{releases.length}</span>
+            <Clipboard size={16} />All releases<span className="count">{releases.length}</span>
           </button>
           {statuses.map(status => (
-            <button key={status} type="button" className="lu-row" aria-pressed={filters.status === status}
-              onClick={() => onFilter({ status })}>
-              <StatusIcon status={status} size={20} />{status}<span className="count">{counts.get(status)}</span>
+            <button key={status} type="button" className="lu-row" data-status={status}
+              aria-pressed={filters.status === status} onClick={() => onFilter({ status })}>
+              <StatusIcon status={status} />{status}<span className="count">{counts.get(status)}</span>
+            </button>
+          ))}
+        </div>
+        <div role="group" aria-label="Filter by owner">
+          <p className="nav-caption">Owners</p>
+          {owners.map(owner => (
+            <button key={owner} type="button" className="lu-row" aria-pressed={filters.owner === owner}
+              onClick={() => onFilter({ owner: filters.owner === owner ? '' : owner })}>
+              <Avatar name={owner} />{owner}
             </button>
           ))}
         </div>
@@ -79,12 +77,32 @@ export function WorkspaceSidebar({ filters, counts, onFilter, onReset, searchRef
           {areas.map(area => (
             <button key={area} type="button" className="lu-row" aria-pressed={filters.area === area}
               onClick={() => onFilter({ area: filters.area === area ? '' : area })}>
-              <AreaIcon area={area} size={20} />{area}
+              <AreaIcon area={area} />{area}
             </button>
           ))}
         </div>
+        {recent.length > 0 && (
+          <nav aria-label="Recently viewed">
+            <p className="nav-caption">Recently viewed</p>
+            {recent.map(id => (
+              <a key={id} className="lu-row recent" href={`#/releases/${id}`} aria-current={id === activeId ? 'page' : undefined}>
+                <span>{releases.find(item => item.id === id)!.title}</span>
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
-      <Button variant="secondary" className="reset" onClick={onReset}><Refresh size={20} />Reset demo data</Button>
+      <div className="sidebar-foot">
+        <button type="button" className="lu-row reset" onClick={onReset}><Refresh size={16} />Reset demo data</button>
+        <button type="button" className="progress" title="Show releases pending review"
+          onClick={() => onFilter({ status: 'Pending review' })}>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" />
+            <circle cx="8" cy="8" r="6" pathLength="100" strokeDasharray={`${(reviewed / reviewable) * 100} 100`} />
+          </svg>
+          Review progress<span className="count">{reviewed} of {reviewable}</span>
+        </button>
+      </div>
     </aside>
   );
 }

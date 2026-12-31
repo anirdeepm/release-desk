@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Adjust, ArrowUp, ChevronDown, ChevronRight, Clipboard, GridLayout, List, Search } from '@wonder-design/icons-react';
+import type { RefObject } from 'react';
+import { Adjust, ArrowUp, ChevronDown, ChevronRight, Clipboard, Search } from '@wonder-design/icons-react';
 import { Button } from '@/components/base/buttons/button';
+import { Input } from '@/components/base/input/input';
 import { useSortTransition } from '../motion';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { DateLabel, Initials, PriorityLabel, StatusIcon, StatusLabel } from './Labels';
-import { areas, AreaIcon } from './WorkspaceSidebar';
+import { Avatar, DateLabel, PriorityLabel, StatusIcon, StatusLabel } from './Labels';
+import { areas, owners, AreaIcon } from './WorkspaceSidebar';
 import type { Filters } from './WorkspaceSidebar';
 
 export type View = 'Board' | 'List';
@@ -23,7 +25,7 @@ interface ReleaseQueueProps {
   onFilter: (patch: Partial<Filters>) => void;
   onClear: () => void;
   view: View;
-  onView: (view: View) => void;
+  searchRef: RefObject<HTMLInputElement | null>;
   sort: Sort;
   onSort: (sort: Sort) => void;
 }
@@ -36,16 +38,17 @@ function compare(a: Release, b: Release, sort: Sort) {
   return a.reviewDate.localeCompare(b.reviewDate);
 }
 
-export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, onView, sort, onSort }: ReleaseQueueProps) {
+export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
   const [showOptions, setShowOptions] = useState(false);
   const { queue, capturePositions } = useSortTransition(sort, view, filters);
-  const { status, area, priority } = filters;
-  const optionCount = Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
+  const { status, owner, area, priority } = filters;
+  const optionCount = Number(Boolean(owner)) + Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
   const query = filters.search.trim().toLowerCase();
-  const narrowed = Boolean(area || query || priority);
+  const narrowed = Boolean(owner || area || query || priority);
   const visible = items.filter(item => {
     const release = item.release;
     if (status && item.status !== status) return false;
+    if (owner && release.owner !== owner) return false;
     if (area && release.area !== area) return false;
     if (priority && release.priority !== priority) return false;
     const text = [release.title, release.id, release.owner, release.area, release.description];
@@ -61,14 +64,17 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           {narrowed || status ? visible.length + ' of ' + items.length : items.length}
           <span className="sr-only"> releases</span>
         </p>
-        <div className="view-switch lu-seg" role="group" aria-label="Queue layout">
-          <button type="button" aria-pressed={view === 'Board'} onClick={() => onView('Board')}>
-            <GridLayout size={20} />Board
-          </button>
-          <button type="button" aria-pressed={view === 'List'} onClick={() => onView('List')}>
-            <List size={20} />List
-          </button>
-        </div>
+        <Input
+          ref={searchRef}
+          className="search"
+          fieldClassName="field"
+          type="search"
+          leadingAddon={<Search size={20} />}
+          aria-label="Search releases"
+          placeholder="Search releases"
+          value={filters.search}
+          onChange={search => onFilter({ search })}
+        />
       </div>
 
       <div className="queue-filters" data-expanded={showOptions}>
@@ -84,6 +90,13 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
         </button>
         <div id="queue-options" className="queue-options">
+          <label className="picker compact-filter">
+            <select aria-label="Owner" value={owner} onChange={e => onFilter({ owner: e.target.value })}>
+              <option value="">All owners</option>
+              {owners.map(value => <option key={value}>{value}</option>)}
+            </select>
+            <ChevronDown size={16} />
+          </label>
           <label className="picker compact-filter">
             <select aria-label="Product area" value={area} onChange={e => onFilter({ area: e.target.value })}>
               <option value="">All areas</option>
@@ -172,7 +185,7 @@ function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
                   </div>
                   <p className="release-description">{release.description}</p>
                   <div className="card-owner">
-                    <Initials name={release.owner} />
+                    <Avatar name={release.owner} />
                     <span className="sr-only">Owner: </span>{release.owner}
                   </div>
                   <div className="card-line card-foot">
@@ -210,7 +223,7 @@ function ReleaseList({ items }: { items: QueueItem[] }) {
             <div className="release-priority"><PriorityLabel priority={release.priority} /></div>
             <p className="release-description">{release.description}</p>
             <div className="release-owner">
-              <Initials name={release.owner} />
+              <Avatar name={release.owner} />
               <span className="sr-only">Owner: </span>{release.owner}
             </div>
             <div className="release-area">

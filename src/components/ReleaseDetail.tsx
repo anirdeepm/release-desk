@@ -2,7 +2,7 @@ import { ArrowLeft, Eye } from '@wonder-design/icons-react';
 import { useRef } from 'react';
 import type { Release } from '../releases';
 import { currentStatus, recordReview, useReviews } from '../reviews';
-import { DateLabel, Initials, StatusLabel } from './Labels';
+import { Avatar, DateLabel, StatusLabel } from './Labels';
 import { ReviewForm } from './ReviewForm';
 
 export function ReleaseDetail({ release }: { release: Release }) {
@@ -67,7 +67,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
               {history.map((entry, index) => (
                 <li key={index}>
                   <div className="history-meta">
-                    <Initials name={entry.author} />
+                    <Avatar name={entry.author} />
                     <strong>{entry.author}</strong>
                     <DateLabel date={entry.date} />
                   </div>
