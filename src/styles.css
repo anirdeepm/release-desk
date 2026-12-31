@@ -116,9 +116,9 @@ main.frame { padding-block: 36px 64px; }
   white-space: nowrap;
 }
 .status-filters button:hover { color: var(--ink); }
-.status-filters button[aria-pressed='true'] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.status-filters button[aria-pressed='true'] { border-color: var(--accent); color: var(--ink); }
 .count { font-variant-numeric: tabular-nums; font-weight: 400; margin-inline-start: 2px; }
-.status-filters [aria-pressed='true'] .count { color: var(--accent); font-weight: 600; }
+.status-filters [aria-pressed='true'] .count { color: var(--accent); }
 .status-select { display: none; }
 .result-count { color: var(--secondary); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
@@ -194,7 +194,7 @@ main.frame { padding-block: 36px 64px; }
 .history-empty { color: var(--secondary); margin-top: 4px; }
 
 .review-form { margin-top: 12px; }
-.review-form [slot='description'] { color: var(--secondary); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; }
+.review-form :is([slot='description'], [slot='errorMessage']) { color: var(--secondary); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; }
 .review-form [data-invalid] .field { box-shadow: inset 0 0 0 1px var(--danger); }
 .review-form [data-invalid] .field:focus-within { outline-color: var(--danger); }
 .field-error { color: var(--danger); font-weight: 500; margin-top: 4px; }
