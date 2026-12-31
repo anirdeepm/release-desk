@@ -39,18 +39,15 @@ const faces: Record<string, string> = {
 };
 
 export function Avatar({ name }: { name: string }) {
-  const [failed, setFailed] = useState(false);
-  if (faces[name] && !failed) {
-    return (
-      <span className="avatar">
-        <img src={`https://tapback.co/api/avatar/${faces[name]}`} alt=""
-          referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-      </span>
-    );
-  }
+  const [loaded, setLoaded] = useState('');
+  const ready = loaded === name;
   return (
-    <span className="avatar initials" data-self={name === 'You' || undefined} aria-hidden="true">
-      {name.split(' ').map(part => part[0]).join('')}
+    <span className={ready ? 'avatar' : 'avatar initials'} aria-hidden="true">
+      {!ready && name.split(' ').map(part => part[0]).join('')}
+      {faces[name] && (
+        <img key={name} src={`https://tapback.co/api/avatar/${faces[name]}`} alt=""
+          hidden={!ready} referrerPolicy="no-referrer" onLoad={() => setLoaded(name)} />
+      )}
     </span>
   );
 }

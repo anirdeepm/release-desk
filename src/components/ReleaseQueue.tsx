@@ -55,7 +55,7 @@ export function filterQueue(items: QueueItem[], filters: Filters, sort: Sort) {
 export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, searchRef, sort, onSort }: ReleaseQueueProps) {
   const [showOptions, setShowOptions] = useState(false);
   const { status, owner, area, priority } = filters;
-  const optionCount = Number(Boolean(owner)) + Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
+  const optionCount = [owner, area, priority].filter(Boolean).length;
   const query = filters.search.trim().toLowerCase();
   const narrowed = Boolean(owner || area || query || priority);
   const visible = filterQueue(items, filters, sort);
@@ -93,7 +93,7 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           <ChevronDown size={16} />
         </label>
         <button type="button" className="options-toggle" aria-expanded={showOptions}
-          aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
+          title="Filters and sorting" aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
           <Adjust size={20} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
         </button>
         <div id="queue-options" className="queue-options">

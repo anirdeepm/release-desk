@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { emptyFilters, WorkspaceSidebar } from './components/WorkspaceSidebar';
 import type { Filters } from './components/WorkspaceSidebar';
@@ -51,7 +51,7 @@ function App() {
 
   const release = releases.find(({ id }) => route === `#/releases/${id}`);
   const isQueue = route === '' || route === '#/';
-  useViewTransition(main, isQueue ? view : route);
+  const previousRelease = useRef<string | undefined>(undefined);
   const { tabs, recent, closeTab } = useVisited(release?.id);
   const items = releases.map((item) => ({ release: item, status: currentStatus(item, reviews) }));
 
@@ -65,16 +65,31 @@ function App() {
   function updateFilters(patch: Partial<Filters>) {
     setFilters(current => ({ ...current, ...patch }));
     setResetNotice('');
-    if (!isQueue) window.location.hash = '#/';
+    if (!isQueue) {
+      previousRelease.current = undefined;
+      window.location.hash = '#/';
+    }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (release) document.title = `${release.title} | Release Desk`;
     else document.title = isQueue ? 'Release Desk' : 'Release unavailable | Release Desk';
+    // Follow a release even if a decision moved it to a different lane.
+    const id = previousRelease.current;
+    previousRelease.current = release?.id;
+    const item = isQueue && id && !searchRequested.current && !resetRedirect.current
+      ? scroller.current?.querySelector<HTMLElement>(`[data-key="${id}"]`)
+      : null;
     window.scrollTo(0, 0);
     scroller.current?.scrollTo(0, 0);
-    if (searchRequested.current && isQueue) searchRef.current?.focus();
-    else if (route && document.activeElement !== searchRef.current) main.current?.querySelector('h1')?.focus({ preventScroll: true });
+    if (item) {
+      item.querySelector('a')?.focus({ preventScroll: true });
+      item.scrollIntoView({ block: 'nearest' });
+    } else if (searchRequested.current && isQueue) {
+      searchRef.current?.focus();
+    } else if (route || id) {
+      main.current?.querySelector('h1')?.focus({ preventScroll: true });
+    }
     searchRequested.current = false;
 
     // A reset can send the reviewer back to the queue. Keep its notice through
@@ -82,6 +97,8 @@ function App() {
     if (resetRedirect.current) resetRedirect.current = false;
     else setResetNotice('');
   }, [route, release, isQueue]);
+
+  useViewTransition(main, isQueue ? view : route);
 
   function resetDemo() {
     if (!window.confirm('Reset all demo decisions, comments and unsent drafts?')) return;
