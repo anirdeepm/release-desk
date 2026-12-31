@@ -435,7 +435,8 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   min-height: 0;
   padding-inline: var(--space-2);
 }
-.brand-row { justify-content: space-between; min-height: 48px; padding-inline-start: var(--space-2); }
+/* The gap below puts the first row level with the queue title across the frame. */
+.brand-row { justify-content: space-between; min-height: 48px; margin-bottom: var(--space-3); padding-inline-start: var(--space-2); }
 .sidebar-filters {
   flex: 1;
   min-height: 0;
@@ -446,8 +447,9 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   scroll-padding-block: 28px;
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
+.sidebar-filters > * { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-0-5); }
 .nav-caption {
-  padding: var(--space-5) var(--space-2) var(--space-1-5);
+  padding: var(--space-6) var(--space-2) var(--space-1);
   font-size: var(--text-body);
   line-height: var(--leading-body);
   font-weight: var(--weight-semibold);
@@ -469,7 +471,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .workspace-sidebar .lu-row svg { color: var(--text-secondary); }
 /* Centered on the 16px icon column. */
 .workspace-sidebar .lu-row .status-dot { margin-inline: var(--space-1); }
-.workspace-sidebar .lu-row .avatar { width: 22px; height: 22px; margin-inline: -3px; }
+.workspace-sidebar .lu-row .avatar { width: 16px; height: 16px; font-size: 9px; box-shadow: var(--tint-ring); }
 .workspace-sidebar .lu-row:is([aria-pressed="true"], [aria-current="page"]) {
   box-shadow: var(--tint-ring);
   background: var(--selected-face);
@@ -481,14 +483,14 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .workspace-sidebar .count { margin-inline-start: auto; padding-inline: var(--space-1); }
 .recent span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .count > span { display: inline-block; }
-.sidebar-foot { display: grid; gap: var(--space-2); padding-top: var(--space-1); }
+.sidebar-foot { display: grid; gap: var(--space-2); padding-top: var(--space-2); }
 .workspace-sidebar .sidebar-foot .reset { color: var(--text-secondary); }
 .progress {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-height: var(--control-lg);
-  padding-inline: var(--space-3) var(--space-2);
+  padding-inline: var(--space-2);
   border-radius: var(--radius-lg);
   font-size: var(--text-dense);
 }
@@ -617,6 +619,11 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 }
 .lane { padding: var(--space-1-5); border-radius: var(--radius-2xl); background: var(--lane-ground); }
 .lane[data-pending="true"] .count { background: var(--yellow-tint); color: var(--yellow-ink); box-shadow: var(--tint-ring); }
+@container workspace (min-width: 936px) {
+  .board:has(> :last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.release-card, .release-row { scroll-margin-block: var(--space-4); }
 .lane:only-child { grid-column: 1 / -1; }
 .lane:only-child .cards { grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); }
 .lane h2 { font-size: var(--text-body); font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
@@ -719,9 +726,8 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
     grid-template-columns: minmax(0, 1fr) 144px 108px 156px;
   }
   .release-row { grid-template-areas: 'title person date status' 'description person priority status'; }
-  .priority-column, .release-row .priority-meter, .row-arrow { display: none; }
-  .release-row .priority-suffix { position: static; clip-path: none; width: auto; height: auto; }
-  .release-row .priority { display: inline; font-size: var(--text-meta); }
+  .priority-column, .row-arrow { display: none; }
+  .release-row .priority { vertical-align: middle; font-size: var(--text-meta); }
   .detail-grid { gap: var(--space-4); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 }
 @container workspace (max-width: 935px) {
