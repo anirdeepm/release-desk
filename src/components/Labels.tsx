@@ -17,6 +17,11 @@ const states = {
   'Changes requested': { icon: Comment, tint: 'red' },
 } satisfies Record<Status, { icon: typeof Check; tint: string }>;
 
+export function StatusIcon({ status, size = 16 }: { status: Status; size?: 16 | 20 }) {
+  const Icon = states[status].icon;
+  return <Icon size={size} />;
+}
+
 export function StatusLabel({ status }: { status: Status }) {
   const { icon: Icon, tint } = states[status];
   return <span className={`status lu-tag ${tint}`}><Icon size={16} />{status}</span>;

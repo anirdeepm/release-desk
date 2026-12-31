@@ -1,142 +1,223 @@
-import { Search, ChevronRight } from '@wonder-design/icons-react';
-import { useRef } from 'react';
+import { useState } from 'react';
+import { Adjust, ArrowUp, ChevronDown, ChevronRight, Clipboard, GridLayout, List, Search } from '@wonder-design/icons-react';
 import { Button } from '@/components/base/buttons/button';
-import { Input } from '@/components/base/input/input';
 import { statuses } from '../releases';
 import type { Release, Status } from '../releases';
-import { DateLabel, Initials, PriorityLabel, StatusLabel } from './Labels';
+import { DateLabel, Initials, PriorityLabel, StatusIcon, StatusLabel } from './Labels';
+import { areas, AreaIcon } from './WorkspaceSidebar';
+import type { Filters } from './WorkspaceSidebar';
 
-export type StatusFilter = Status | '';
+export type View = 'Board' | 'List';
+export type Sort = 'Review date' | 'Priority' | 'Title';
 
-export interface QueueItem {
+interface QueueItem {
   release: Release;
   status: Status;
 }
 
 interface ReleaseQueueProps {
   items: QueueItem[];
-  search: string;
-  filter: StatusFilter;
-  onSearch: (search: string) => void;
-  onFilter: (filter: StatusFilter) => void;
+  counts: Map<Status, number>;
+  filters: Filters;
+  onFilter: (patch: Partial<Filters>) => void;
+  onClear: () => void;
+  view: View;
+  onView: (view: View) => void;
+  sort: Sort;
+  onSort: (sort: Sort) => void;
 }
 
-function matchesSearch({ title, id, owner, area, description }: Release, query: string) {
-  return [title, id, owner, area, description].join(' ').toLowerCase().includes(query);
+const priorities = ['High', 'Medium', 'Low'] as const;
+
+function compare(a: Release, b: Release, sort: Sort) {
+  if (sort === 'Priority') return priorities.indexOf(a.priority) - priorities.indexOf(b.priority);
+  if (sort === 'Title') return a.title.localeCompare(b.title);
+  return a.reviewDate.localeCompare(b.reviewDate);
 }
 
-export function ReleaseQueue({ items, search, filter, onSearch, onFilter }: ReleaseQueueProps) {
-  const searchInput = useRef<HTMLInputElement>(null);
-  const query = search.trim().toLowerCase();
-  const visible = items.filter(({ release, status }) => (
-    (filter === '' || status === filter) && matchesSearch(release, query)
-  ));
-  const filters = [
-    { value: '' as const, label: 'All', count: items.length },
-    ...statuses.map((status) => ({
-      value: status,
-      label: status,
-      count: items.filter((item) => item.status === status).length,
-    })),
-  ];
-
-  function clearFilters() {
-    onSearch('');
-    onFilter('');
-    searchInput.current?.focus();
-  }
+export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, onView, sort, onSort }: ReleaseQueueProps) {
+  const [showOptions, setShowOptions] = useState(false);
+  const { status, area, priority } = filters;
+  const optionCount = Number(Boolean(area)) + Number(Boolean(priority)) + Number(sort !== 'Review date');
+  const query = filters.search.trim().toLowerCase();
+  const narrowed = Boolean(area || query || priority);
+  const visible = items.filter(item => {
+    const release = item.release;
+    if (status && item.status !== status) return false;
+    if (area && release.area !== area) return false;
+    if (priority && release.priority !== priority) return false;
+    const text = [release.title, release.id, release.owner, release.area, release.description];
+    return text.join(' ').toLowerCase().includes(query);
+  }).sort((a, b) => compare(a.release, b.release, sort));
 
   return (
-    <section className="queue lu-card" aria-labelledby="queue-title">
+    <section className="queue" aria-labelledby="queue-title">
       <div className="queue-heading">
-        <h1 id="queue-title" tabIndex={-1}>Release queue</h1>
+        <h1 id="queue-title" tabIndex={-1}><Clipboard size={20} />Releases</h1>
         <p className="result-count" role="status">
           <span className="sr-only">Showing </span>
-          {filter || query ? `${visible.length} of ${items.length} releases` : `${items.length} releases`}
+          {narrowed || status ? visible.length + ' of ' + items.length : items.length}
+          <span className="sr-only"> releases</span>
         </p>
-      </div>
-      <div className="queue-filters">
-        <Input
-          ref={searchInput}
-          className="search"
-          fieldClassName="field"
-          type="search"
-          leadingAddon={<Search size={20} />}
-          aria-label="Search releases"
-          placeholder="Search title, owner or ID"
-          value={search}
-          onChange={onSearch}
-        />
-        <div className="status-filters lu-seg" role="group" aria-label="Filter by status">
-          {filters.map(({ value, label, count }) => (
-            <button
-              key={label}
-              type="button"
-              aria-pressed={filter === value}
-              onClick={() => onFilter(value)}
-            >
-              {label} <span className="count">{count}</span>
-            </button>
-          ))}
+        <div className="view-switch lu-seg" role="group" aria-label="Queue layout">
+          <button type="button" aria-pressed={view === 'Board'} onClick={() => onView('Board')}>
+            <GridLayout size={16} />Board
+          </button>
+          <button type="button" aria-pressed={view === 'List'} onClick={() => onView('List')}>
+            <List size={16} />List
+          </button>
         </div>
-        <label className="status-select">
-          <span>Status</span>
-          <select value={filter} onChange={(event) => onFilter(event.target.value as StatusFilter)}>
-            {filters.map(({ value, label, count }) => (
-              <option key={label} value={value}>{`${label} (${count})`}</option>
-            ))}
-          </select>
-        </label>
       </div>
 
-      {visible.length > 0 ? (
-        <>
-          <div className="release-columns lu-meta" aria-hidden="true">
-            <span>Release</span>
-            <span>Owner &amp; area</span>
-            <span>Review date</span>
-            <span className="priority-column">Priority</span>
-            <span>Status</span>
-          </div>
-          <ul className="release-list" aria-label="Releases">
-            {visible.map(({ release, status }) => (
-              <li className="release-row" key={release.id}>
-                <div className="release-title">
-                  <a href={`#/releases/${release.id}`}>{release.title}</a>{' '}
-                  <span className="release-id">{release.id}</span>
-                </div>
-                <div className="release-status"><StatusLabel status={status} /></div>
-                <div className="release-priority"><PriorityLabel priority={release.priority} /></div>
-                <p className="release-description">{release.description}</p>
-                <div className="release-owner">
-                  <Initials name={release.owner} />
-                  <span className="sr-only">Owner: </span>{release.owner}
-                </div>
-                <div className="release-area">
-                  <span className="sr-only">Area: </span>{release.area}
-                </div>
-                <div className="release-date">
-                  <span className="release-date-label">Review </span><DateLabel date={release.reviewDate} />
-                </div>
-                <ChevronRight className="row-arrow" size={16} />
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
+      <div className="queue-filters" data-expanded={showOptions}>
+        <label className="picker compact-filter">
+          <select aria-label="Status" value={status} onChange={e => onFilter({ status: e.target.value as Filters['status'] })}>
+            <option value="">All releases ({items.length})</option>
+            {statuses.map(value => <option key={value} value={value}>{value} ({counts.get(value)})</option>)}
+          </select>
+          <ChevronDown size={16} />
+        </label>
+        <button type="button" className="options-toggle" aria-expanded={showOptions}
+          aria-controls="queue-options" onClick={() => setShowOptions(!showOptions)}>
+          <Adjust size={16} />Filters{optionCount > 0 && <span className="count">{optionCount}</span>}
+        </button>
+        <div id="queue-options" className="queue-options">
+          <label className="picker compact-filter">
+            <select aria-label="Product area" value={area} onChange={e => onFilter({ area: e.target.value })}>
+              <option value="">All areas</option>
+              {areas.map(value => <option key={value}>{value}</option>)}
+            </select>
+            <ChevronDown size={16} />
+          </label>
+          <label className="picker">
+            <Adjust size={16} />
+            <select aria-label="Filter by priority" value={priority}
+              onChange={e => onFilter({ priority: e.target.value as Filters['priority'] })}>
+              <option value="">All priorities</option>
+              {priorities.map(value => <option key={value} value={value}>{value} priority</option>)}
+            </select>
+            <ChevronDown size={16} />
+          </label>
+          <label className="picker sort-picker">
+            <ArrowUp size={16} />
+            <select aria-label="Sort releases by" title="Sort releases by" value={sort} onChange={e => onSort(e.target.value as Sort)}>
+              <option>Review date</option>
+              <option>Priority</option>
+              <option>Title</option>
+            </select>
+            <ChevronDown size={16} />
+          </label>
+        </div>
+        {(narrowed || status) && visible.length > 0 && (
+          <button className="clear-filters" type="button" onClick={onClear}>Clear filters</button>
+        )}
+      </div>
+
+      {!visible.length ? (
         <div className="empty">
           <div className="empty-mark" aria-hidden="true"><Search size={24} /></div>
           <h2>No matching releases</h2>
-          <p>{describeFilters(search.trim(), filter)}</p>
-          <Button variant="secondary" className="button" onClick={clearFilters}>Clear filters</Button>
+          <p>{query ? 'No releases match “' + filters.search.trim() + '”.' : 'No releases match these filters.'}</p>
+          <Button variant="secondary" className="button" onClick={onClear}>Clear filters</Button>
         </div>
+      ) : view === 'Board' ? (
+        <ReleaseBoard items={visible} status={status} narrowed={narrowed} onFilter={onFilter} />
+      ) : (
+        <ReleaseList items={visible} />
       )}
     </section>
   );
 }
 
-function describeFilters(query: string, filter: StatusFilter) {
-  if (query && filter) return `No release with the status “${filter}” matches “${query}”.`;
-  if (query) return `No release matches “${query}”.`;
-  return `No release has the status “${filter}”.`;
+interface BoardProps {
+  items: QueueItem[];
+  status: Filters['status'];
+  narrowed: boolean;
+  onFilter: ReleaseQueueProps['onFilter'];
+}
+
+function ReleaseBoard({ items, status, narrowed, onFilter }: BoardProps) {
+  const columns = statuses.map(value => ({
+    value,
+    entries: items.filter(item => item.status === value),
+  })).filter(({ entries }) => (!narrowed && !status) || entries.length);
+
+  return (
+    <div className="board">
+      {columns.map(({ value, entries }) => (
+        <section className="lane" key={value} aria-label={value}>
+          <h2>
+            <button type="button" aria-pressed={status === value} data-status={value}
+              onClick={() => onFilter({ status: status === value ? '' : value })}>
+              <StatusIcon status={value} size={20} />
+              {value}
+              <span className="count">{entries.length}</span>
+            </button>
+          </h2>
+          {entries.length ? (
+            <ul className="cards">
+              {entries.map(({ release }) => (
+                <li className="release-card" key={release.id}>
+                  <div className="card-line">
+                    <span className="release-id">{release.id}</span>
+                    <PriorityLabel priority={release.priority} />
+                  </div>
+                  <div className="release-title">
+                    <a href={`#/releases/${release.id}`}>{release.title}</a>
+                  </div>
+                  <p className="release-description">{release.description}</p>
+                  <div className="card-owner">
+                    <Initials name={release.owner} />
+                    <span className="sr-only">Owner: </span>{release.owner}
+                  </div>
+                  <div className="card-line card-foot">
+                    <span><AreaIcon area={release.area} />{release.area}</span>
+                    <span><span className="sr-only">Review date: </span><DateLabel date={release.reviewDate} /></span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="no-cards">No releases</p>}
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function ReleaseList({ items }: { items: QueueItem[] }) {
+  return (
+    <>
+      <div className="release-columns lu-meta" aria-hidden="true">
+        <span>Release</span>
+        <span>Owner &amp; area</span>
+        <span>Review date</span>
+        <span className="priority-column">Priority</span>
+        <span>Status</span>
+      </div>
+      <ul className="release-list" aria-label="Releases">
+        {items.map(({ release, status }) => (
+          <li className="release-row" key={release.id}>
+            <div className="release-title">
+              <a href={`#/releases/${release.id}`}>{release.title}</a>{' '}
+              <span className="release-id">{release.id}</span>
+            </div>
+            <div className="release-status"><StatusLabel status={status} /></div>
+            <div className="release-priority"><PriorityLabel priority={release.priority} /></div>
+            <p className="release-description">{release.description}</p>
+            <div className="release-owner">
+              <Initials name={release.owner} />
+              <span className="sr-only">Owner: </span>{release.owner}
+            </div>
+            <div className="release-area">
+              <span className="sr-only">Area: </span>{release.area}
+            </div>
+            <div className="release-date">
+              <span className="release-date-label">Review </span><DateLabel date={release.reviewDate} />
+            </div>
+            <ChevronRight className="row-arrow" size={16} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }

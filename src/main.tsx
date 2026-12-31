@@ -1,11 +1,11 @@
-import { Reset } from '@wonder-design/icons-react';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/base/buttons/button';
+import { emptyFilters, WorkspaceSidebar } from './components/WorkspaceSidebar';
+import type { Filters } from './components/WorkspaceSidebar';
 import { ReleaseDetail } from './components/ReleaseDetail';
 import { ReleaseQueue } from './components/ReleaseQueue';
-import type { StatusFilter } from './components/ReleaseQueue';
-import { releases } from './releases';
+import type { View, Sort } from './components/ReleaseQueue';
+import { releases, statuses } from './releases';
 import { currentStatus, resetReviews, useReviews } from './reviews';
 import './styles.css';
 
@@ -21,11 +21,22 @@ function useRoute() {
   return route;
 }
 
+const compactLayout = window.matchMedia('(max-width: 1100px)');
+
 function App() {
   const route = useRoute();
   const reviews = useReviews();
-  const [search, setSearch] = useState('');
-  const [filter, setFilter] = useState<StatusFilter>('');
+  const [filters, setFilters] = useState(emptyFilters);
+  const [view, setView] = useState<View>('Board');
+  const [sort, setSort] = useState<Sort>('Review date');
+  const [collapsed, setCollapsed] = useState(false);
+  const [narrow, setNarrow] = useState(compactLayout.matches);
+  useEffect(() => {
+    const onResize = () => setNarrow(compactLayout.matches);
+    compactLayout.addEventListener('change', onResize);
+    return () => compactLayout.removeEventListener('change', onResize);
+  }, []);
+  const searchRef = useRef<HTMLInputElement>(null);
   const [resetNotice, setResetNotice] = useState('');
   const main = useRef<HTMLElement>(null);
   const resetRedirect = useRef(false);
@@ -34,11 +45,21 @@ function App() {
   const isQueue = route === '' || route === '#/';
   const items = releases.map((item) => ({ release: item, status: currentStatus(item, reviews) }));
 
+  const counts = new Map(statuses.map(status =>
+    [status, items.filter(item => item.status === status).length] as const
+  ));
+
+  function updateFilters(patch: Partial<Filters>) {
+    setFilters(current => ({ ...current, ...patch }));
+    setResetNotice('');
+    if (!isQueue) window.location.hash = '#/';
+  }
+
   useEffect(() => {
     if (release) document.title = `${release.title} | Release Desk`;
     else document.title = isQueue ? 'Release Desk' : 'Release unavailable | Release Desk';
     window.scrollTo(0, 0);
-    if (route) main.current?.querySelector('h1')?.focus({ preventScroll: true });
+    if (route && document.activeElement !== searchRef.current) main.current?.querySelector('h1')?.focus({ preventScroll: true });
 
     // A reset can send the reviewer back to the queue. Keep its notice through
     // that one navigation and drop it on any other.
@@ -49,8 +70,8 @@ function App() {
   function resetDemo() {
     if (!window.confirm('Reset all demo review decisions and added comments?')) return;
     resetReviews();
-    setSearch('');
-    setFilter('');
+    setFilters(emptyFilters);
+    setSort('Review date');
     setResetNotice('Demo data reset.');
     if (!isQueue) {
       resetRedirect.current = true;
@@ -59,28 +80,32 @@ function App() {
   }
 
   return (
-    <>
-      <header className="masthead">
-        <div className="frame">
-          <a className="brand" href="#/"><img width="32" height="32" src="./desk.svg" alt="" />Release Desk</a>
-          <Button variant="secondary" className="reset" onClick={resetDemo}><Reset size={16} />Reset demo data</Button>
-        </div>
-      </header>
-      <main ref={main} className="frame">
+    <div className="workspace" data-compact={collapsed || narrow} data-queue={isQueue}>
+      <WorkspaceSidebar
+        filters={filters}
+        counts={counts}
+        onFilter={updateFilters}
+        onReset={resetDemo}
+        searchRef={searchRef}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed(!collapsed)}
+      />
+      <main ref={main} className="workspace-main">
         <p className="notice reset-notice" role="status">{resetNotice}</p>
         {isQueue && (
           <ReleaseQueue
             items={items}
-            search={search}
-            filter={filter}
-            onSearch={(value) => {
-              setSearch(value);
-              setResetNotice('');
+            counts={counts}
+            filters={filters}
+            onFilter={updateFilters}
+            onClear={() => {
+              updateFilters(emptyFilters);
+              searchRef.current?.focus();
             }}
-            onFilter={(value) => {
-              setFilter(value);
-              setResetNotice('');
-            }}
+            view={view}
+            onView={setView}
+            sort={sort}
+            onSort={setSort}
           />
         )}
         {release && <ReleaseDetail key={release.id} release={release} />}
@@ -92,7 +117,7 @@ function App() {
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }
 
