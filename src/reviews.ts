@@ -62,6 +62,7 @@ export function recordReview(releaseId: string, decision: Decision, text: string
   const earlier = reviews[releaseId] ?? [];
   const review = { author: 'You', date: new Date().toISOString(), text, decision };
   saveReviews({ ...reviews, [releaseId]: [...earlier, review] });
+  return review.date;
 }
 
 export function resetReviews() {

@@ -1,5 +1,5 @@
 import { Check } from '@wonder-design/icons-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Button } from '@/components/base/buttons/button';
@@ -19,13 +19,24 @@ function isDecision(value: string): value is Decision {
 
 interface ReviewFormProps {
   inputRef: RefObject<HTMLTextAreaElement | null>;
-  onReview: (decision: Decision, text: string) => void;
+  /** Date of the newest saved review, which can change from another tab. */
+  latestReview: string | undefined;
+  /** Saves the review and returns its date. */
+  onReview: (decision: Decision, text: string) => string;
 }
 
-export function ReviewForm({ inputRef, onReview }: ReviewFormProps) {
+export function ReviewForm({ inputRef, latestReview, onReview }: ReviewFormProps) {
   const [comment, setComment] = useState('');
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState({ text: '', count: 0 });
+  const [notice, setNotice] = useState({ text: '', count: 0, review: '' });
+  const status = useRef<HTMLParagraphElement>(null);
+  // Another tab can reset or add to these reviews, which makes the notice stale.
+  const showNotice = notice.text !== '' && notice.review === latestReview;
+
+  // The new history entry pushes the form down, so bring the notice back.
+  useLayoutEffect(() => {
+    if (notice.count > 0) status.current?.scrollIntoView({ block: 'nearest' });
+  }, [notice.count]);
 
   function submitReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,17 +50,17 @@ export function ReviewForm({ inputRef, onReview }: ReviewFormProps) {
       // description when a screen reader lands on it.
       flushSync(() => {
         setError('Describe what needs to change.');
-        setNotice(({ count }) => ({ text: '', count }));
+        setNotice((current) => ({ ...current, text: '' }));
       });
       inputRef.current?.focus();
       return;
     }
 
-    onReview(decision, text);
+    const review = onReview(decision, text);
     setComment('');
     setError('');
     // A new key lets the same decision announce again when it is repeated.
-    setNotice(({ count }) => ({ text: notices[decision], count: count + 1 }));
+    setNotice(({ count }) => ({ text: notices[decision], count: count + 1, review }));
   }
 
   return (
@@ -69,7 +80,7 @@ export function ReviewForm({ inputRef, onReview }: ReviewFormProps) {
         aria-describedby={error ? 'comment-error' : undefined}
         onChange={(value) => {
           setComment(value);
-          setNotice(({ count }) => ({ text: '', count }));
+          setNotice((current) => ({ ...current, text: '' }));
           if (value.trim()) setError('');
         }}
       />
@@ -80,8 +91,8 @@ export function ReviewForm({ inputRef, onReview }: ReviewFormProps) {
         </Button>
         <Button className="button" type="submit" value="Approved"><Check size={16} />Approve</Button>
       </div>
-      <p className="notice" role="status">
-        {notice.text && <span key={notice.count}>{notice.text}</span>}
+      <p ref={status} className="notice" role="status">
+        {showNotice && <span key={notice.count}>{notice.text}</span>}
       </p>
     </form>
   );

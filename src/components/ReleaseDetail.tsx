@@ -89,6 +89,7 @@ export function ReleaseDetail({ release }: { release: Release }) {
             <h2 id="review-heading">Your review</h2>
             <ReviewForm
               inputRef={commentInput}
+              latestReview={reviews[release.id]?.at(-1)?.date}
               onReview={(decision, text) => recordReview(release.id, decision, text)}
             />
           </section>
