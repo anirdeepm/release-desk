@@ -239,7 +239,7 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   box-shadow: var(--avatar-ring);
 }
 /* The artwork leaves a wide margin, so crop in until the face reads at small sizes. */
-.avatar:has(img) { display: inline-block; overflow: hidden; }
+.avatar:not(.initials) { display: inline-block; overflow: hidden; }
 .avatar img { width: 100%; height: 100%; scale: 1.32; translate: 0 -1%; }
 .initials {
   display: inline-flex;
@@ -251,6 +251,8 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
   background: var(--brand);
   color: var(--action-text);
 }
+/* Quiet while a face loads or when its service is unreachable. */
+.initials:has(img) { background: var(--selected); color: var(--text-secondary); }
 .release-owner .avatar {
   position: absolute;
   inset-inline-start: 0;
@@ -556,6 +558,20 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
 .workspace[data-framed="false"] .queue > :is(.queue-heading, .queue-filters) { grid-column: 1 / -1; }
 .queue-heading h1 { white-space: nowrap; font-size: var(--text-heading); letter-spacing: var(--tracking-title); }
 .queue-heading .search { min-width: 0; width: min(280px, 100%); margin-inline-start: auto; }
+/* With room to spare, search sits midway between the title and the menus, so the gaps
+   match. The menus are 160px wider than the title, hence the shift. The width leaves
+   space for Clear to appear without moving anything. */
+@container workspace (min-width: 936px) {
+  .queue > .queue-heading { grid-column: 1 / -1; grid-row: 1; position: relative; }
+  .queue-heading .search {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: min(420px, 100% - 690px);
+  }
+  .workspace[data-framed="true"] .queue > .queue-filters { grid-row: 1; }
+  .workspace[data-framed="true"] .queue-heading .search { margin-inline-start: -80px; }
+}
 .search .field { background: var(--surface); box-shadow: var(--shadow-control); }
 .search .field:focus-within svg { color: var(--brand); }
 .result-count, .lane .count {
@@ -767,7 +783,8 @@ time, .release-id { font-variant-numeric: proportional-nums; letter-spacing: -0.
     gap: var(--space-2);
   }
   .picker select { padding-inline-end: var(--space-6); }
-  .clear-filters { grid-column: 1 / -1; }
+  /* Kept within the title's line so the row holds its size when this appears. */
+  .clear-filters { margin-inline-start: auto; margin-block: calc(-1 * var(--space-1)); min-height: var(--control-md); }
   .board { padding-top: var(--space-1); }
   .release-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); padding-block: var(--inset); }
   .release-person { display: contents; }

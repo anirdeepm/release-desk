@@ -71,6 +71,9 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
           {narrowed || status ? visible.length + ' of ' + items.length : items.length}
           <span className="sr-only"> releases</span>
         </p>
+        {(narrowed || status) && visible.length > 0 && (
+          <button className="clear-filters" type="button" aria-label="Clear filters" onClick={onClear}>Clear</button>
+        )}
         <Input
           ref={searchRef}
           className="search"
@@ -130,9 +133,6 @@ export function ReleaseQueue({ items, counts, filters, onFilter, onClear, view, 
             <ChevronDown size={16} />
           </label>
         </div>
-        {(narrowed || status) && visible.length > 0 && (
-          <button className="clear-filters" type="button" onClick={onClear}>Clear filters</button>
-        )}
       </div>
 
       {!visible.length ? (
