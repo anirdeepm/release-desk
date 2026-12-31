@@ -251,7 +251,7 @@ main.frame { padding-block: 36px 64px; }
 .field-error { color: var(--danger); font-weight: 500; margin-top: 4px; }
 .review-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .review-buttons .button { flex: 1 1 128px; }
-.review-form .notice:not(:empty) { margin-top: 12px; }
+.review-form .notice:not(:empty) { margin-top: 12px; scroll-margin-block: 16px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .review-form .notice > span { animation: settle 160ms ease-out; display: inline-block; }
@@ -314,7 +314,7 @@ main.frame { padding-block: 36px 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 
