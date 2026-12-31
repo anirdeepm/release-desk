@@ -192,7 +192,7 @@ function App() {
             />
           )}
           {!isQueue && !release && (
-            <div className="unavailable lu-card">
+            <div className="unavailable">
               <h1 tabIndex={-1}>Release unavailable</h1>
               <p>No release matches this link.</p>
               <p><a href="#/">Back to releases</a></p>

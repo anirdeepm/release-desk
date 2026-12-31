@@ -23,7 +23,7 @@ export function ReleaseDetail({ release, ...navigation }: { release: Release } &
         </button>
       </div>
       <div className="detail-grid">
-        <div className="detail-column lu-card">
+        <div className="detail-column">
           <header className="detail-heading">
             <div className="detail-state">
               <span className="release-id">{release.id}</span>
@@ -43,23 +43,23 @@ export function ReleaseDetail({ release, ...navigation }: { release: Release } &
             <p className="prose">{release.context}</p>
           </section>
           <section aria-labelledby="preview-heading">
-            <h2 id="preview-heading">Proposed change</h2>
-            <figure className="preview lu-tray">
-              <figcaption className="cap"><Eye size={16} />Static preview</figcaption>
-              <div className="proof lu-card">
-                <p className="proof-title">{release.preview.title}</p>
-                <dl className="proof-rows">
-                  {release.preview.rows.map(([label, value]) => (
-                    <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
-                  ))}
-                </dl>
-                <p className="proof-action">Button label <span>“{release.preview.action}”</span></p>
-              </div>
-            </figure>
+            <div className="section-heading">
+              <h2 id="preview-heading">Proposed change</h2>
+              <p className="cap"><Eye size={16} />Static preview</p>
+            </div>
+            <div className="proof">
+              <p className="proof-title">{release.preview.title}</p>
+              <dl className="proof-rows">
+                {release.preview.rows.map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
+                <div><dt>Button label</dt><dd>“{release.preview.action}”</dd></div>
+              </dl>
+            </div>
           </section>
         </div>
 
-        <div className="detail-column review-panel lu-card">
+        <div className="detail-column review-panel">
           <section aria-labelledby="history-heading">
             <div className="section-heading">
               <h2 id="history-heading">Review history <span className="count">{history.length}</span></h2>
